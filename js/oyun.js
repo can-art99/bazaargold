@@ -54,9 +54,9 @@ function dukkanAc(){
 }
 function gunBitir(){
  if(G.m)return;for(const u of stok())u.yer='vit';G.has+=G.gran;G.gran=0;G.fis=null;d=null;
- G.ozet.kar=dukkanDeger()-G.ozet.deger;G.ekran='aksam';G.sn=0;Ses.cal('gun');
+ G.ozet.kar=dukkanDeger()-G.ozet.deger;G.ekran='aksam';G.sn=0;Ses.cal('gun');sakla();
 }
-function ertesi(){if(G.gun===AYAR.sonGun&&!G.bitti){G.ekran='son';G.sn=0;G.bitti=true;Ses.cal('gun');return}G.gun++;sabah()}
+function ertesi(){if(G.gun===AYAR.sonGun&&!G.bitti){G.ekran='son';G.sn=0;G.bitti=true;Ses.cal('gun');sakla();return}G.gun++;sabah()}
 /* ---- müşteri ---- */
 function yeniMusteri(){
  let is=G.sira.shift();const no=G.gelen++,ilk=G.gun===1&&no===0;
@@ -85,7 +85,7 @@ function yeniMusteri(){
   const u=pick(uygun);m.ist={tur:u.tur,ayar:u.ayar,gram:Math.round(u.gram),model:u.model};
   m.soz=soz(G.gun===5?SOZ.alirDugun:KISI[tip].s==='luks'?SOZ.alirLuks:SOZ.alir,istekSoz(m));
  }else{m.gr=G.gun===1?6:3+(Math.random()*(gmax-2)|0);m.soz=soz(SOZ.gram,{g:m.gr})}
- G.fis=null;G.iz=null;Ses.cal('kapi');
+ G.fis=null;G.iz=null;G.degisti=true;Ses.cal('kapi');
 }
 const istekSoz=m=>{const t=m.ist.ayar+' ayar, '+m.ist.gram+' gram civarı';return{ad:TUR[m.ist.tur].ad,t,T:t}};
 const fisAc=(u,mod)=>{G.fis={u,mod,ayar:mod==='sat'?u.ayar:null,teklif:400,alt:50,ust:2400,karsi:null,damga:null,mik:null,elle:false,t:0};fisHesap()};
@@ -96,7 +96,7 @@ function fisHesap(){
  if(f.mod==='al'){f.alt=yuv(v*.4);f.ust=yuv(v*1.15);f.teklif=yuv(v*.8)}else{f.alt=yuv(v*.9);f.ust=yuv(v*1.6);f.teklif=yuv(v*1.2)}
 }
 function musteriSoz(s,ruh=0){G.m.soz=s;G.m.ruh=ruh;G.m.yaz=0;Ses.cal('soz')}
-function musteriGit(s,ruh=0,sure=1.9){const m=G.m;musteriSoz(s,ruh);m.bitti=true;m.bit=sure;G.fis=null;G.iz=null}
+function musteriGit(s,ruh=0,sure=1.9){const m=G.m;musteriSoz(s,ruh);m.bitti=true;m.bit=sure;G.fis=null;G.iz=null;G.degisti=true}
 /* ---- pazarlık ---- */
 function teklifEt(tutar){
  const f=G.fis,m=G.m;if(!f||!m||m.bitti)return;const t=tutar??f.teklif;
@@ -179,11 +179,12 @@ function guncel(dt){
  if(G.bil){G.bil.o-=dt;G.bil.t+=dt;if(G.bil.o<=0)G.bil=null}
  for(const p of G.par){p.o-=dt*(p.tur==='tane'?1.6:1.1);p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=420*dt}G.par=G.par.filter(p=>p.o>0&&!(p.tur==='tane'&&p.y>PANY));
  if(G.ekran!=='oyun')return;
+ if(G.degisti)sakla();
  // takılar yerine kayar
  for(const u of hepsi()){const q=hedef(u);if(u.x===undefined){[u.x,u.y,u.o]=q}if(d?.ne==='taki'&&d.u===u||G.yapisan===u)continue;const e=1-Math.exp(-dt*13);u.x=lerp(u.x,q[0],e);u.y=lerp(u.y,q[1],e);u.o=lerp(u.o,q[2],e)}
  const yuk=teraziYuk();G.terT=(G.terT||0)+dt;const fark=yuk-(G.terG||0);G.terG=Math.abs(fark)<.02?yuk:(G.terG||0)+fark*(1-Math.exp(-dt*7));
  const t=yerde('ter');if(t&&!t.tart&&G.terT>.75&&d?.u!==t){t.tart=true;Ses.cal('bip');fisHesap()}
- if(G.pota){G.pota.t+=dt;if(G.pota.t>1.5){G.has+=G.pota.g;yazi('+'+grm(G.pota.g)+' g has',YR.kase.x,YR.kase.y-70);G.pota=null}}
+ if(G.pota){G.pota.t+=dt;if(G.pota.t>1.5){G.has+=G.pota.g;yazi('+'+grm(G.pota.g)+' g has',YR.kase.x,YR.kase.y-70);G.pota=null;G.degisti=true}}
  if(G.iz?.asit)G.iz.at+=dt;
  aletIsle(dt);
  if(!m){
@@ -233,8 +234,26 @@ function yolIsle(l){
   if(G.iz?.u!==d.u||G.iz.asit)G.iz={u:d.u,l:0,asit:0,at:0};if(G.iz.l<1){G.iz.l=Math.min(1,G.iz.l+l/210);Ses.cal('surt',.19)}
  }else if(d.ne==='asit'&&G.iz&&G.iz.l>.3&&!G.iz.asit&&icinde({x:d.x,y:d.y-20},YR.tas,14)){G.iz.asit=1;G.iz.at=0;Ses.cal(G.iz.u.sahte?'kopur':'damla')}
 }
-/* ---- kayıt ---- */
-const KAYIT='bazaar-gold-1';
-function sakla(){try{localStorage.setItem(KAYIT,JSON.stringify({gun:G.gun,para:G.para,itibar:G.itibar,has:G.has+G.gran,vit:G.vit,kimlik,basDeger:G.basDeger,serbestF:G.serbestF,bitti:G.bitti,toptan:G.toptan}))}catch(_){}}
-function kayitVar(){try{const k=JSON.parse(localStorage.getItem(KAYIT));return k&&k.gun>1&&Array.isArray(k.vit)?k:null}catch(_){return null}}
-function devamEt(){const k=kayitVar();if(!k)return yeniOyun();kimlik=k.kimlik||99;Object.assign(G,{gran:0,ipuc:{},...k});for(const u of stok()){u.yer='vit';delete u.x}G.ekran='sabah';G.sn=0;G.m=null;G.fis=null}
+/* ---- kayıt ----
+   Yalnız sabah değil, gün ortasında ve akşam da yazılır: her müşteri gelip gidince, gün bitince, uygulama arkaya geçince.
+   Tezgâhtaki müşteri de saklanır. Dönünce aynı takıyla yeniden içeri girer, tartılan ve okunan damga durur. */
+const KAYIT='bazaar-gold-1',EKRANLAR=['sabah','oyun','aksam','son'];
+const GUNLUK=['sira','toplam','gelen','sahteler','ozet','kisiler']; // yalnız gün sürerken ve akşam gerekenler
+function sakla(){
+ if(!EKRANLAR.includes(G.ekran))return;G.degisti=false;
+ const k={ekran:G.ekran,gun:G.gun,para:G.para,itibar:G.itibar,has:G.has+G.gran+(G.pota?G.pota.g:0),vit:G.vit,kimlik,basDeger:G.basDeger,serbestF:G.serbestF,bitti:G.bitti,toptan:G.toptan,ipuc:G.ipuc};
+ if(G.ekran==='oyun'||G.ekran==='aksam')for(const a of GUNLUK)k[a]=G[a];
+ if(G.ekran==='oyun'&&G.m&&!G.m.bitti)k.m=G.m;
+ try{localStorage.setItem(KAYIT,JSON.stringify(k))}catch(_){}
+}
+function kayitVar(){try{const k=JSON.parse(localStorage.getItem(KAYIT));return k&&(k.gun>1||k.ekran&&k.ekran!=='sabah')&&Array.isArray(k.vit)?k:null}catch(_){return null}}
+function devamEt(){
+ const k=kayitVar();if(!k)return yeniOyun();
+ // eski kayıtta ekran yoktur, gün bilgisi eksikse de sabahtan başlanır
+ const gunVar=Array.isArray(k.sira)&&k.ozet&&Array.isArray(k.kisiler)&&k.kisiler.every(a=>KISI[a])&&(!k.m||KISI[k.m.tip]);
+ let ekran=EKRANLAR.includes(k.ekran)?k.ekran:'sabah';if((ekran==='oyun'||ekran==='aksam')&&!gunVar)ekran='sabah';
+ const m=ekran==='oyun'&&k.m||null;delete k.m;delete k.ekran;
+ kimlik=k.kimlik||99;Object.assign(G,{ipuc:{},...k,gran:0,ekran,sn:0,m,fis:null,iz:null,pota:null,yazi:[],par:[],bil:null,dur:false,ara:1,bekle:0,terG:0});d=null;G.yapisan=null;
+ for(const u of stok()){u.yer='vit';delete u.x}
+ if(m){Object.assign(m,{gir:0,cik:0,bit:0,ofke:0,ruh:0,yaz:0,konan:false,kal:Math.max(m.kal,m.sab*.35)});if(m.u){m.u.yer='tep';delete m.u.x;delete m.u.mikBak}}
+}

@@ -123,5 +123,5 @@ function molaCiz(){
  dugme(x+50,y+84,w-100,64,'Devam et',()=>{G.dur=false;Ses.cal('tikla')},{b:27});
  dugme(x+50,y+160,w-100,58,Ses.muzikAcik?'Müziği kapat':'Müziği aç',()=>{Ses.muzikAyar(!Ses.muzikAcik);Ses.cal('tikla')},{t:'altin',b:23});
  dugme(x+50,y+230,w-100,58,Ses.acik?'Sesleri kapat':'Sesleri aç',()=>{Ses.sesAyar(!Ses.acik);Ses.cal('tikla')},{t:'altin',b:23});
- dugme(x+50,y+300,w-100,58,'Giriş ekranı',()=>{G.dur=false;G.ekran='giris';G.m=null;G.fis=null;G.bil=null;d=null;Ses.cal('tikla')},{t:'ikincil',b:23});
+ dugme(x+50,y+300,w-100,58,'Giriş ekranı',()=>{sakla();G.dur=false;G.ekran='giris';G.m=null;G.fis=null;G.bil=null;d=null;Ses.cal('tikla')},{t:'ikincil',b:23});
 }

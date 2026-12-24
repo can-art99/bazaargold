@@ -73,7 +73,8 @@ for(const o of['touchstart','touchmove','gesturestart','contextmenu'])document.a
 let sonT=0,bz;
 function kare(t){const dt=Math.min(.05,(t-sonT)/1000||0);sonT=t;if(!G.dur){G.sn+=dt;guncel(dt)}Ses.kare(dt);ciz();requestAnimationFrame(kare)}
 addEventListener('resize',()=>{clearTimeout(bz);bz=setTimeout(boyut,80)});
-document.addEventListener('visibilitychange',()=>{d=null;if(document.hidden){if(G.ekran==='oyun')G.dur=true;Ses.sus()}else Ses.devam()});
+addEventListener('pagehide',()=>sakla());
+document.addEventListener('visibilitychange',()=>{d=null;if(document.hidden){sakla();if(G.ekran==='oyun')G.dur=true;Ses.sus()}else Ses.devam()});
 /* Açılış: yazı tipleri ve takı resimleri gelene kadar ince bir altın çizgi dolar */
 let yuklenen=0;const YUK=9+MODEL_SAYI;
 function yuklemeCiz(){g.fillStyle='#0a332b';g.fillRect(-ex,-ey,W+2*ex,H+2*ey);const w=360,x=(W-w)/2,y=H/2;R(x,y-3,w,6,3,'#08251f');R(x,y-3,Math.max(6,w*yuklenen/YUK),6,3,'#e0ac4a')}

@@ -28,6 +28,10 @@ Derleme adımı yok: `index.html` doğrudan açılır (yerelde bir web sunucusuy
 
 Genişlik 1280 birimdir, yükseklik telefonun oranına göre 592 ile 790 arasında değişir. Çentikli ve adalı telefonlarda oyun, adanın olduğu yanı boş bırakıp daralır; duvar ve tezgâh o boşluğa uzanır (`adaPayi`, `js/giris.js`).
 
+## Kayıt
+
+Tek kayıt vardır, telefonda durur (`sakla` ve `devamEt`, `js/oyun.js`). Gün ortasında kapanan oyun aynı müşteriyle, akşam kapanan oyun akşam hesabıyla açılır.
+
 ## iPhone uygulaması
 
 `ios/` aynı dosyaları uygulamanın içine koyan ince bir kabuktur. Proje dosyası `cd ios && xcodegen generate` ile oluşur. Her değişiklikte `.github/workflows/ios.yml` derler ve simülatörde açıp ekran görüntüsü alır. TestFlight'a buradan yükleme yapılmaz.
