@@ -1,6 +1,6 @@
 name: Bazaar Gold iPhone
 # Her değişiklikte uygulama yalnızca derlenip denetlenir.
-# TestFlight'a yükleme burada değil: Apple anahtarları Rushpaca reposunda, yükleme akışı da orada olacak.
+# TestFlight'a yükleme burada değil, testflight.yml içinde ve yalnızca elle başlar.
 on:
   push:
     branches: [main, iphone]

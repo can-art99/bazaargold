@@ -34,4 +34,4 @@ Tek kayıt vardır, telefonda durur (`sakla` ve `devamEt`, `js/oyun.js`). Gün o
 
 ## iPhone uygulaması
 
-`ios/` aynı dosyaları uygulamanın içine koyan ince bir kabuktur. Proje dosyası `cd ios && xcodegen generate` ile oluşur. Her değişiklikte `.github/workflows/ios.yml` derler ve simülatörde açıp ekran görüntüsü alır. TestFlight'a buradan yükleme yapılmaz.
+`ios/` aynı dosyaları uygulamanın içine koyan ince bir kabuktur. Proje dosyası `cd ios && xcodegen generate` ile oluşur. Her değişiklikte `.github/workflows/ios.yml` derler ve simülatörde açıp ekran görüntüsü alır. TestFlight'a yükleme ayrı ve elle başlayan `.github/workflows/testflight.yml` akışındadır.
