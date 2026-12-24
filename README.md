@@ -26,4 +26,8 @@ Derleme adımı yok: `index.html` doğrudan açılır (yerelde bir web sunucusuy
 
 ## Ekran
 
-Genişlik 1280 birimdir, yükseklik telefonun oranına göre 592 ile 790 arasında değişir. iPhone'un çentik payı (`ADA`, `js/temel.js`) henüz yerleşime bağlı değildir.
+Genişlik 1280 birimdir, yükseklik telefonun oranına göre 592 ile 790 arasında değişir. Çentikli ve adalı telefonlarda oyun, adanın olduğu yanı boş bırakıp daralır; duvar ve tezgâh o boşluğa uzanır (`adaPayi`, `js/giris.js`).
+
+## iPhone uygulaması
+
+`ios/` aynı dosyaları uygulamanın içine koyan ince bir kabuktur. Proje dosyası `cd ios && xcodegen generate` ile oluşur. Her değişiklikte `.github/workflows/ios.yml` derler ve simülatörde açıp ekran görüntüsü alır. TestFlight'a buradan yükleme yapılmaz.

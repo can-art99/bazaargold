@@ -3,7 +3,7 @@
 <head><meta charset="utf-8">
 <title>Bazaar Gold</title>
 <meta name="claude:search" content="Bazaar Gold: Kapalıçarşı'daki bir kuyumcu atölyesinde geçen, yatay oynanan 2D dükkân oyununun deneme sürümü. Müşterinin getirdiği altını tart, damgasını oku, mihenk taşında dene, pazarlıkla al; bezle parlat, vitrinden sat ya da gramla altın tart. Jeweller shop simulator game set in the Grand Bazaar.">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
 @font-face{font-family:'BG Baslik';src:url(font/baslik-latin-ext.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
 @font-face{font-family:'BG Baslik';src:url(font/baslik-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
@@ -16,8 +16,10 @@
 :root{color-scheme:dark}
 html,body{margin:0;height:100%;background:#0a332b;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;-webkit-tap-highlight-color:transparent}
+#guvenli{position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 </style></head><body>
 <canvas id="c" role="img" aria-label="Bazaar Gold: yatay oynanan kuyumcu dükkânı oyunu. Dokunarak ve sürükleyerek oynanır."></canvas>
+<div id="guvenli"></div>
 <script src="js/ayar.js"></script>
 <script src="js/temel.js"></script>
 <script src="js/firca.js"></script>

@@ -1,2 +1,4 @@
 __pycache__/
 .DS_Store
+ios/*.xcodeproj/
+ios/BazaarGold/Info.plist

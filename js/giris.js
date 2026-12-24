@@ -1,7 +1,16 @@
 /* ============ DOKUNMA, BOYUT VE DÖNGÜ ============ */
+// Çentik ya da dinamik ada: iPhone iki yana da aynı payı bildirir, oyun yalnız adanın olduğu yanı boş bırakır.
+// Öbür yanda köşe yuvarlaklığına yetecek kadar kalır. Boş yanlara duvar ve tezgâh uzanır.
+// Adanın yanını iPhone uygulaması adaYeri ile söyler, tarayıcıda ekranın dönüşünden bulunur.
+let adaYani=null;
+function adaYeri(yan){if(yan===adaYani)return;adaYani=yan;boyut()}
+function adaPayi(){
+ const c=getComputedStyle(document.getElementById('guvenli')),p=k=>parseFloat(c['padding'+k])||0,b=rot?Math.max(p('Top'),p('Bottom')):Math.max(p('Left'),p('Right'));
+ if(b<30)return{sol:0,sag:0};const sag=!rot&&(adaYani||(window.orientation===-90?'sag':'sol'))==='sag',k=Math.min(16,b);return sag?{sol:k,sag:b}:{sol:b,sag:k};
+}
 function boyut(){
- const iw=innerWidth,ih=innerHeight;rot=ih>iw&&matchMedia('(pointer:coarse)').matches;const vw=rot?ih:iw,vh=rot?iw:ih;
- H=cl(Math.round(W*vh/vw),592,790);DY=H-592;dpr=Math.min(3,devicePixelRatio||1);cv.width=iw*dpr;cv.height=ih*dpr;S=Math.min(vw/W,vh/H);ox=(vw-W*S)/2;oy=(vh-H*S)/2;ex=ox/S;ey=oy/S;
+ const iw=innerWidth,ih=innerHeight;rot=ih>iw&&matchMedia('(pointer:coarse)').matches;const vw=rot?ih:iw,vh=rot?iw:ih;ADA=adaPayi();const aw=vw-ADA.sol-ADA.sag;
+ H=cl(Math.round(W*vh/aw),592,790);DY=H-592;dpr=Math.min(3,devicePixelRatio||1);cv.width=iw*dpr;cv.height=ih*dpr;S=Math.min(aw/W,vh/H);ox=ADA.sol+(aw-W*S)/2;oy=(vh-H*S)/2;ex=Math.max(ox,vw-ox-W*S)/S;ey=oy/S;
  yerlesim();bg={};HAZIR.clear();TAKIB.clear();kisiBuf={};for(const u of G.vit||[])if(u)delete u.x;ciz();
 }
 const yerel=e=>{const[x,y]=rot?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];return{x:(x-ox)/S,y:(y-oy)/S}};
