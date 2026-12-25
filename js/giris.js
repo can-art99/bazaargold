@@ -81,7 +81,7 @@ function yuklemeCiz(){g.fillStyle='#0a332b';g.fillRect(-ex,-ey,W+2*ex,H+2*ey);co
 const say=p=>p.catch(()=>{}).then(()=>{yuklenen++;if(G.ekran==='yukleme')ciz()});
 const yaziGelsin=Promise.race([Promise.all([...['500','700','800'].flatMap(w=>[['ABC',w],['ğşİ₺',w]]).map(([s,w])=>say(document.fonts.load(w+' 30px "BG Metin"',s))),say(document.fonts.load('30px "BG Baslik"','ABC')),say(document.fonts.load('30px "BG Baslik"','ğşİ')),say(Promise.resolve())]),new Promise(r=>setTimeout(r,4000))]);
 boyut();
-Promise.all([yaziGelsin,...['cephe','duvar','tezgah'].map(a=>say(sahneYukle(a))),...Array.from({length:MODEL_SAYI},(_,i)=>say(resimYukle(i).catch(()=>resimYukle(i))))]).then(()=>{
+Promise.all([yaziGelsin,...['cephe','duvar','tezgah','tezgah-uzun','alet-mercek','alet-bez','alet-miknatis','alet-asit','alet-canta'].map(a=>say(sahneYukle(a))),...Array.from({length:MODEL_SAYI},(_,i)=>say(resimYukle(i).catch(()=>resimYukle(i))))]).then(()=>{
  boyut();G.ekran='giris';requestAnimationFrame(kare);
  // Oyun çizimleri girişte sırayla hazırlanır, ilk müşteri gelince takılmaz
  const is=[()=>bg.oyun||kat('oyun',arkaOyun),...KISILER.map(k=>()=>kisiGovde(k))];const s=()=>{const f=is.shift();if(f){f();setTimeout(s,60)}};setTimeout(s,300);

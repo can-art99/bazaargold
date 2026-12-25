@@ -1,11 +1,12 @@
 Yenilikler
-• Titreşim: takıyı kefeye koyunca, mıknatıs yapışınca, taşa sürtünce, altın dökünce ve satışta parmağında hissedersin.
-• Başarımlar: 12 başarım, her birinde 14, 18 ve 22 ayar mühür. Yeni oyuna başlasan da silinmez.
-• Ayarlar: ses, müzik ve titreşim ayrı ayrı açılıp kapanır. Giriş ekranında, moladan ve sağ üstteki çarktan açılır.
+• Yeni görüntü: dükkânın dışı, çarşı, tezgâh ve altın takılar baştan hazırlandı.
+• Yeni aletler: büyüteç, bez, mıknatıs, asit şişesi ve toptancının çantası.
+• Gerçek kayıtlardan sesler: düğme, zincir, terazi, mihenk taşı, bez, asit, altın taneleri, para ve kapı.
+• Küçük iPhone ve iPad'de tezgâh ekrana tam oturur.
 
 Lütfen dene
-• Titreşimler yerinde mi, fazla ya da zayıf kalan var mı?
-• Altın, terazi ve bez sesleri gerçekçi mi?
-• Takıyı sürüklemek ve pazarlık çubuğu parmağa rahat mı?
-• Yazılar okunuyor mu?
-• Fiyatlar ve müşterilerin sabrı uygun mu?
+• Görüntü akıcı mı, takılma ya da ısınma var mı?
+• Altının 14, 18 ve 22 ayar renkleri birbirinden ayrılıyor mu?
+• Seslerden rahatsız eden, fazla yüksek ya da kısık kalan var mı?
+• Büyüteçle damga rahat okunuyor mu?
+• Titreşimler seslerle aynı anda geliyor mu?

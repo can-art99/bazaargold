@@ -91,8 +91,10 @@ function vitrinCiz(){
 }
 const yastik=(x,y)=>{const p=P2(`M${x-37},${y+12}Q${x-41},${y-7} ${x-29},${y-9}Q${x},${y-13} ${x+29},${y-9}Q${x+41},${y-7} ${x+37},${y+12}Q${x},${y+17} ${x-37},${y+12}Z`);dusGolge(p,1,3,6,'rgba(0,0,0,.6)');g.fillStyle=dikey(y-12,y+16,'#e9dcc2','#cdb994','#a8916a');g.fill(p);icGolge(p,-2,-3,5,'rgba(70,40,10,.45)');icGolge(p,1,1.6,1.6,'rgba(255,255,245,.8)');kontur(p,1,'#6b4f2c')};
 /* ---- tezgâh: mermer kenar, ceviz çerçeve, yaldız bordürlü zümrüt deri ---- */
+// İki resim var: telefon (B=288) ve uzun ekran (B=340, SE ve iPad). Resim B'ye göre ölçeklenir ki terazi, taş, tepsi dokunma yerlerine otursun
+const tezUzun=()=>B>305,tezOlcek=()=>tezUzun()?(B+12)/352:Math.max(1,(H+ey-TZ+12)/310),tezY=v=>TZ-12+(v-346)*tezOlcek();
 function arkaTezgah(){
- const k=(H+ey-TZ+12)/300;g.drawImage(SAHNE.tezgah,-110,TZ-12,1500,310*Math.max(1,k));tasAltligi();
+ const u=tezUzun();g.fillStyle='#24140b';g.fillRect(-ex,TZ,W+2*ex,H+ey-TZ);g.drawImage(SAHNE[u?'tezgah-uzun':'tezgah'],-110,TZ-12,1500,(u?460:310)*tezOlcek());tasAltligi();
 }
 /* Sedef kakma çerçeveli kadife tepsi */
 function tepsiCiz(){
