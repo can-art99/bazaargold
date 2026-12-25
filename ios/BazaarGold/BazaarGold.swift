@@ -1,4 +1,5 @@
 import AVFoundation
+import CoreHaptics
 import SwiftUI
 import UIKit
 import WebKit
@@ -42,6 +43,37 @@ final class DosyaSunucusu: NSObject, WKURLSchemeHandler {
     func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
 }
 
+/// Oyunun gönderdiği vuruşları titreşime çevirir. Desenler js/titresim.js içindedir.
+final class Titresim: NSObject, WKScriptMessageHandler {
+    private var motor: CHHapticEngine?
+    private(set) var sayi = 0
+
+    override init() {
+        super.init()
+        guard CHHapticEngine.capabilitiesForHardware().supportsHaptics else { return }
+        motor = try? CHHapticEngine()
+        motor?.playsHapticsOnly = true
+        motor?.isAutoShutdownEnabled = true
+        motor?.resetHandler = { [weak self] in try? self?.motor?.start() }
+    }
+
+    func userContentController(_ denetci: WKUserContentController, didReceive ileti: WKScriptMessage) {
+        guard let vuruslar = ileti.body as? [[Double]] else { return }
+        sayi += 1
+        guard let motor else { return }
+        let olaylar = vuruslar.filter { $0.count == 4 }.map { v in
+            CHHapticEvent(eventType: v[1] > 0 ? .hapticContinuous : .hapticTransient,
+                          parameters: [.init(parameterID: .hapticIntensity, value: Float(v[2])),
+                                       .init(parameterID: .hapticSharpness, value: Float(v[3]))],
+                          relativeTime: v[0], duration: v[1])
+        }
+        do {
+            try motor.start()
+            try motor.makePlayer(with: CHHapticPattern(events: olaylar, parameters: [])).start(atTime: CHHapticTimeImmediate)
+        } catch {}
+    }
+}
+
 struct OyunGorunumu: UIViewRepresentable {
     func makeCoordinator() -> Koordinator { Koordinator() }
 
@@ -52,6 +84,7 @@ struct OyunGorunumu: UIViewRepresentable {
         // Oyunun sesi dokunuş beklemeden açılabilsin.
         ayar.mediaTypesRequiringUserActionForPlayback = []
         ayar.websiteDataStore = .default()
+        ayar.userContentController.add(context.coordinator.titresim, name: "titre")
         let web = WKWebView(frame: .zero, configuration: ayar)
         web.navigationDelegate = context.coordinator
         web.isOpaque = false
@@ -69,6 +102,7 @@ struct OyunGorunumu: UIViewRepresentable {
 
     final class Koordinator: NSObject, WKNavigationDelegate {
         weak var web: WKWebView?
+        let titresim = Titresim()
         private var yonTakibi: NSKeyValueObservation?
 
         override init() {
@@ -133,12 +167,12 @@ struct OyunGorunumu: UIViewRepresentable {
                 const giris=G.ekran;yeniOyun(3);dukkanAc();for(let i=0;i<120;i++){G.sn+=1/30;guncel(1/30)}ciz();
                 const p=g0.getImageData(cv.width/2,cv.height/2,1,1).data;Ses.basla();await new Promise(r=>setTimeout(r,4000));
                 const ses={ac:Ses.ac?.state||'yok',yuklenen:Object.keys(Ses.buf).length,dongu:Object.keys(Ses.dongu).filter(k=>Ses.dongu[k].w).length,acik:Ses.acik};
-                let takili=0;for(const h of HAM)if(h)takili++;sakla();
-                return JSON.stringify({giris,ekran:G.ekran,en:innerWidth,boy:innerHeight,rot,H,ada:ADA,yan:adaYani,pay:getComputedStyle(document.getElementById('guvenli')).padding,yaziTipi:document.fonts.check('30px "BG Baslik"'),resim,yazi,takili,ses,piksel:[...p],kayit:(localStorage.getItem(KAYIT)||'').length,oncekiAcilis:once});
+                Titre.el=performance.now()/1000;Titre.cal('koy');Titre.cal('muhur');G.pen='ayar';ciz();const ayar=BTN.length;G.pen='basarim';ciz();G.pen=null;let takili=0;for(const h of HAM)if(h)takili++;sakla();
+                return JSON.stringify({titre:Titre.var(),ayarSatir:ayar-1,basarim:BASARIM.length,giris,ekran:G.ekran,en:innerWidth,boy:innerHeight,rot,H,ada:ADA,yan:adaYani,pay:getComputedStyle(document.getElementById('guvenli')).padding,yaziTipi:document.fonts.check('30px "BG Baslik"'),resim,yazi,takili,ses,piksel:[...p],kayit:(localStorage.getItem(KAYIT)||'').length,oncekiAcilis:once});
                 """
                 webView.callAsyncJavaScript(js, arguments: [:], in: nil, in: .page) { sonuc in
                     switch sonuc {
-                    case .success(let v): print("DENEME", v, "arayuz", webView.window?.windowScene?.interfaceOrientation.rawValue ?? -1); case .failure(let e): print("DENEME HATA", e)
+                    case .success(let v): print("DENEME", v, "arayuz", webView.window?.windowScene?.interfaceOrientation.rawValue ?? -1, "titresim", self.titresim.sayi); case .failure(let e): print("DENEME HATA", e)
                     }
                     fflush(stdout)
                 }

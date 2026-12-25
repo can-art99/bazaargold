@@ -17,14 +17,14 @@ const yerel=e=>{const[x,y]=rot?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.cli
 function ciz(){
  g=g0;g.setTransform(dpr,0,0,dpr,0,0);if(rot){g.translate(innerWidth,0);g.rotate(Math.PI/2)}g.translate(ox,oy);g.scale(S,S);olc=1;BTN=[];
  ({yukleme:yuklemeCiz,giris,sabah:sabahCiz,aksam:aksamCiz,son:sonCiz,oyun(){sahne();ust();ustYazi()}})[G.ekran]();
- if(G.dur)molaCiz();
+ if(G.pen)penCiz();else if(G.dur)molaCiz();else muhurHaber();
 }
 const dugmeBul=p=>{for(let i=BTN.length-1;i>=0;i--){const b=BTN[i];if(icinde(p,b))return b}};
 cv.addEventListener('pointerdown',e=>{
  e.preventDefault?.();Ses.basla();if(d)return;const p=yerel(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}
  const b=dugmeBul(p),n={id:e.pointerId,bx:p.x,by:p.y,x:p.x,y:p.y};
  if(b){d={...n,ne:b.sur?'surgu':'dugme',b,x0:b.x0,y0:b.y0};b.sur?.(p.x);return}
- if(G.ekran!=='oyun'||G.dur)return;tut(p,n);
+ if(G.ekran!=='oyun'||G.dur||G.pen)return;tut(p,n);
 });
 // Parmağın altında ne var: önce aletler, sonra takılar
 function tut(p,n){
@@ -71,7 +71,7 @@ cv.addEventListener('lostpointercapture',e=>{if(d?.id===e.pointerId)setTimeout((
 addEventListener('blur',()=>{d=null;G.yapisan=null});
 for(const o of['touchstart','touchmove','gesturestart','contextmenu'])document.addEventListener(o,e=>e.cancelable&&e.preventDefault(),{passive:false});
 let sonT=0,bz;
-function kare(t){const dt=Math.min(.05,(t-sonT)/1000||0);sonT=t;if(!G.dur){G.sn+=dt;guncel(dt)}Ses.kare(dt);ciz();requestAnimationFrame(kare)}
+function kare(t){const dt=Math.min(.05,(t-sonT)/1000||0);sonT=t;if(!G.dur){G.sn+=dt;guncel(dt);Bas.kare(dt)}Ses.kare(dt);ciz();requestAnimationFrame(kare)}
 addEventListener('resize',()=>{clearTimeout(bz);bz=setTimeout(boyut,80)});
 addEventListener('pagehide',()=>sakla());
 document.addEventListener('visibilitychange',()=>{d=null;if(document.hidden){sakla();if(G.ekran==='oyun')G.dur=true;Ses.sus()}else Ses.devam()});

@@ -18,7 +18,8 @@ Derleme adımı yok: `index.html` doğrudan açılır (yerelde bir web sunucusuy
 | `js/dukkan.js` | Kapalıçarşı, vitrin, tezgâh |
 | `js/oyun.js` | Oyunun kuralları ve kayıt |
 | `js/sahne.js`, `js/ekranlar.js` | Oyun ekranı; giriş, sabah, akşam, hafta sonu, mola |
-| `js/ses.js` | Ses ve müzik çalma |
+| `js/ses.js`, `js/titresim.js` | Ses ve müzik çalma; iPhone titreşim desenleri (ses adlarıyla aynı adda) |
+| `js/basarim.js` | Başarımlar (14, 18, 22 ayar mühür), ayarlar penceresi |
 | `js/giris.js` | Dokunma, boyutlandırma, döngü |
 | `gorsel/` | 15 takının ışıklı resmi, `araclar/taki.py` üretir |
 | `ses/` | Sesler ve müzik, `araclar/ses.py` üretir, kaynaklar `ses/KAYNAKLAR.md` |
@@ -31,6 +32,8 @@ Genişlik 1280 birimdir, yükseklik telefonun oranına göre 592 ile 790 arasın
 ## Kayıt
 
 Tek kayıt vardır, telefonda durur (`sakla` ve `devamEt`, `js/oyun.js`). Gün ortasında kapanan oyun aynı müşteriyle, akşam kapanan oyun akşam hesabıyla açılır.
+
+Ayarlar `bazaar-gold-ses`, başarımlar `bazaar-gold-basarim` adıyla ayrı durur. Yeni oyun ikisini de silmez.
 
 ## iPhone uygulaması
 

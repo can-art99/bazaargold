@@ -57,6 +57,7 @@ function giris(){
  if(k){dugme(294,by+2,206,64,'Devam et',()=>{Ses.cal('tikla');devamEt()},{b:27});dugme(512,by+2,154,64,'Yeni oyun',()=>{Ses.cal('tikla');yeniOyun()},{t:'ikincil',b:21})}
  else dugme(294,by+2,372,64,'Dükkânı aç',()=>{Ses.cal('tikla');yeniOyun()},{b:31});
  Y('Deneme: güne atla',834,by+6,16,'#8a5a24','center',700);for(let q=1;q<6;q++)dugme(692+(q-1)*58,by+18,50,48,q+'',()=>{Ses.cal('tikla');yeniOyun(q)},{t:'altin',b:23});
+ for(const[x,s,k,ic]of[[166,'Başarımlar','basarim',(X,Y0)=>ayarMuhru(X,Y0-13,3,.8)],[1026,'Ayarlar','ayar',(X,Y0)=>cark(X,Y0-13,20,'#4a2608')]])dugme(x,by-10,88,88,'',penAc(k),{t:'altin',ic:(X,Y0)=>{ic(X,Y0);sigdir(s,X,Y0+23,14.5,70,'#4a2608')}});
 }
 /* ---- Sabah: günün notu, altın fiyatı ve toptancının çantası ---- */
 const kurdele=(x,y,s)=>hazir('kur'+s,x,y,[-10,-8,206,120],()=>{const p=P2('M0,0H184V74L92,98L0,74Z');dusGolge(p,2,6,9,'rgba(0,0,0,.5)');kadife(p,0,0,184,98,RK.yakut);kontur(p,1.2,'#3d0815');kontur(P2('M7,-2V69L92,91L177,69V-2'),1.5,'#e0ac4a');pirincCubuk(-6,-4,196,8,3);Y(s,92,44,34,'#ffe9ad')});
@@ -79,7 +80,7 @@ function sabahCiz(){
   const bh=ph-46;G.toptan.forEach((u,i)=>{const cw=(gw-36)/3,cx=X+18+cw*i,q=y+140;hazir('goz'+(bh|0),cx+4,q,[-4,-4,cw,bh-58],()=>{const p=kutu(0,0,cw-8,bh-66,7);kadife(p,0,0,cw-8,bh-66,'#1c3266');kontur(p,1.6,'#d8a340')});if(u.alindi)Y('Alındı',cx+cw/2,q+(bh-66)/2,24,'#ffe9ad');else{taki(u,cx+cw/2,q+(bh-66)*.42,Math.min(1.05,(bh-66)/112),false);sigdir(u.ayar+' ayar '+grm(u.gram)+' g',cx+cw/2,q+bh-82,17,cw-20,'#ffeec6','center',700)}
    const bos=G.vit.includes(null);dugme(cx+4,q+bh-60,cw-8,50,u.alindi?'✓':tl(u.fiyat)+' ₺',()=>toptanAl(u),{b:22,t:'altin',kapali:u.alindi||u.fiyat>G.para||!bos})})}
  const by=y+h-80;altinPul(x+66,by+28,17);Y(tl(G.para),x+94,by+29,31,INK,'left');Y('Vitrin '+stok().length+'/'+AYAR.vitrin,x+236,by+29,21,'#8a5a24','left',700);if(G.has)Y('Has '+grm(G.has)+' g',x+366,by+29,21,'#8a5a24','left',700);
- dugme(x+w-334,by-4,290,62,'Dükkânı aç',()=>{Ses.cal('tikla');sakla();dukkanAc()},{b:29});
+ dugme(x+w-334,by-4,290,62,'Dükkânı aç',()=>{Ses.cal('tikla');sakla();dukkanAc()},{b:29});carkDugme();
 }
 function toptanAl(u){if(u.alindi||u.fiyat>G.para||!G.vit.includes(null))return;G.para-=u.fiyat;const q={...u};delete q.fiyat;q.tart=true;G.vit[G.vit.indexOf(null)]=q;q.yer='vit';u.alindi=true;Ses.cal('alis');sakla()}
 /* ---- Akşam: iki kefeli terazi. Kefeler günün kârına göre eğilir ---- */
@@ -105,7 +106,7 @@ function aksamCiz(){
  let q=y+149;const ar=h>510?35:31;for(const[a1,b1]of l){Y(a1,x+38,q,21,'#7d5a34','left',500);Y(b1,x+w-38,q,21,INK,'right',700);q+=ar}
  const sn=o.not.slice(0,Math.max(1,Math.floor((y+h-102-q)/30)));q+=6;for(const[,s]of sn){percin(x+48,q,6);sigdir(s,x+64,q,19,w-104,RK.yakut,'left',700);q+=29}
  if(!sn.length&&o.nAl+o.nSat){muhur(x+48,q,.5);Y(o.enIyi?`En iyi alışın ${tl(o.enIyi)} ₺ kazandırdı`:'Temiz bir gün oldu',x+64,q,19,RK.zumrut2,'left',700)}
- dugme(x+w/2-150,y+h-84,300,60,G.gun===AYAR.sonGun&&!G.bitti?'Haftayı gör':'Ertesi gün',()=>{Ses.cal('tikla');ertesi()},{b:27});
+ dugme(x+w/2-150,y+h-84,300,60,G.gun===AYAR.sonGun&&!G.bitti?'Haftayı gör':'Ertesi gün',()=>{Ses.cal('tikla');ertesi()},{b:27});carkDugme();
 }
 /* ---- Beşinci günün sonu ---- */
 function sonCiz(){
@@ -116,12 +117,12 @@ function sonCiz(){
  Y(['Zor bir hafta oldu. Bir daha dene, elin alışır.','Dükkân ayakta kaldı. Eli iyi bir kuyumcu olacaksın.','Çarşı seni konuşuyor. Güzel iş çıkardın.','Çarşının en iyi terazisi sende!'][yl],x+w/2,y+212,23,'#7d5a34','center',500);
  [['Dükkânın değeri',tl(v)+' ₺'],['İlk günden beri',(k>=0?'+':'−')+tl(Math.abs(k))+' ₺'],['İtibar',Math.round(G.itibar)+'']].forEach(([a,c],i)=>{const X=x+w*(i+.5)/3;Y(a,X,y+260,18,'#8a5a24','center',700);Y(c,X,y+294,31,i===1?(k>=0?RK.zumrut2:RK.yakut):INK)});
  Y('Sırada elmas ve yakut var.',x+w/2,y+342,20,RK.yakut,'center',700);
- dugme(x+90,y+h-92,320,62,'Dükkâna devam et',()=>{Ses.cal('tikla');G.gun++;sabah()},{b:26});dugme(x+430,y+h-92,240,62,'Baştan başla',()=>{Ses.cal('tikla');yeniOyun()},{t:'ikincil',b:23});
+ dugme(x+90,y+h-92,320,62,'Dükkâna devam et',()=>{Ses.cal('tikla');G.gun++;sabah()},{b:26});dugme(x+430,y+h-92,240,62,'Baştan başla',()=>{Ses.cal('tikla');yeniOyun()},{t:'ikincil',b:23});carkDugme();
 }
 function molaCiz(){
  BTN=[];perde(.55);const w=450,h=410,x=(W-w)/2,y=(H-h)/2;kart(x,y,w,h);Y('Mola',x+w/2,y+50,35,INK);
  dugme(x+50,y+84,w-100,64,'Devam et',()=>{G.dur=false;Ses.cal('tikla')},{b:27});
- dugme(x+50,y+160,w-100,58,Ses.muzikAcik?'Müziği kapat':'Müziği aç',()=>{Ses.muzikAyar(!Ses.muzikAcik);Ses.cal('tikla')},{t:'altin',b:23});
- dugme(x+50,y+230,w-100,58,Ses.acik?'Sesleri kapat':'Sesleri aç',()=>{Ses.sesAyar(!Ses.acik);Ses.cal('tikla')},{t:'altin',b:23});
+ dugme(x+50,y+160,w-100,58,'Ayarlar',penAc('ayar'),{t:'altin',b:23});
+ dugme(x+50,y+230,w-100,58,'Başarımlar',penAc('basarim'),{t:'altin',b:23});
  dugme(x+50,y+300,w-100,58,'Giriş ekranı',()=>{sakla();G.dur=false;G.ekran='giris';G.m=null;G.fis=null;G.bil=null;d=null;Ses.cal('tikla')},{t:'ikincil',b:23});
 }
