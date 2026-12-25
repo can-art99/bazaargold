@@ -30,6 +30,7 @@ cv.addEventListener('pointerdown',e=>{
 function tut(p,n){
  const m=G.m;
  for(const k of['buyutec','bez','miknatis'])if(acik(k)){const q=YR.alet(k);if(Math.abs(p.x-q.x)<42&&Math.abs(p.y-q.y)<q.h/2){d={...n,ne:'alet',alet:k};Ses.cal('al');return}}
+ for(const k of['kalem','isik'])if(acik(k)){const q=YR.raf(k);if(Math.abs(p.x-q.x)<q.w/2+4&&Math.abs(p.y-q.y)<q.h/2+6){d={...n,ne:'alet',alet:k};Ses.cal('al');return}}
  if(acik('mihenk')&&Math.hypot(p.x-YR.asit.x,p.y-YR.asit.y)<48){d={...n,ne:'asit'};Ses.cal('al');return}
  if(G.gran>.05&&!yerde('ter')&&Math.abs(p.x-130)<108&&p.y>PANY-60&&p.y<PANY+36){d={...n,ne:'kese'};Ses.cal('al');return}
  if(!G.fis&&Math.hypot(p.x-YR.kase.x-10,p.y-YR.kase.y)<96){if(G.has<.1){bildir('Has altın kalmadı. Bir takıyı potada erit.','kotu');return}d={...n,ne:'kasik'};Ses.cal('al');return}
@@ -53,7 +54,7 @@ function takiBirak(k,p){
  const u=k.u,m=G.m,onun=u===musteriMal(),y={x:p.x,y:p.y-12};if(!hepsi().includes(u))return;
  if(!k.oynadi){if(u.yer==='ter')u.yer=onun||G.fis?.u===u?'tep':'vit';else if(onun&&u.yer==='tep')teraziyeKoy(u);else if(m?.is==='al'&&!m.bitti&&m.gir>=1&&u.yer==='vit'&&!G.fis)bildir('Müşteriye göstermek için takıyı ona sürükle.');return}
  if(icinde(y,YR.terazi)){teraziyeKoy(u);return}
- if(Math.hypot(p.x-YR.pota.x,p.y-YR.pota.y+20)<82&&!G.fis){if(onun){bildir('Önce satın al, sonra erit.','kotu');return}if(!G.pota){erit(u);return}}
+ if(Math.hypot(p.x-YR.pota.x,p.y-YR.pota.y+20)<82&&!G.fis){if(onun){bildir('Önce satın al, sonra erit.','kotu');return}if(u.tas&&!u.tasSahte){bildir('Taşlı takı potaya girmez, taşı yanar.','kotu');return}if(!G.pota){erit(u);return}}
  if(icinde(y,YR.musteri)&&m&&m.gir>=1&&!m.bitti){
   if(onun){geriVer();return}
   if(m.is==='al'){if(G.fis?.u===u){u.yer='tep';return}goster(u);return}}
@@ -76,13 +77,13 @@ addEventListener('resize',()=>{clearTimeout(bz);bz=setTimeout(boyut,80)});
 addEventListener('pagehide',()=>sakla());
 document.addEventListener('visibilitychange',()=>{d=null;if(document.hidden){sakla();if(G.ekran==='oyun')G.dur=true;Ses.sus()}else Ses.devam()});
 /* Açılış: yazı tipleri ve takı resimleri gelene kadar ince bir altın çizgi dolar */
-let yuklenen=0;const YUK=12+MODEL_SAYI;
+let yuklenen=0;const YUK=20+MODEL_SAYI;
 function yuklemeCiz(){g.fillStyle='#0a332b';g.fillRect(-ex,-ey,W+2*ex,H+2*ey);const w=360,x=(W-w)/2,y=H/2;R(x,y-3,w,6,3,'#08251f');R(x,y-3,Math.max(6,w*yuklenen/YUK),6,3,'#e0ac4a')}
 const say=p=>p.catch(()=>{}).then(()=>{yuklenen++;if(G.ekran==='yukleme')ciz()});
 const yaziGelsin=Promise.race([Promise.all([...['500','700','800'].flatMap(w=>[['ABC',w],['ğşİ₺',w]]).map(([s,w])=>say(document.fonts.load(w+' 30px "BG Metin"',s))),say(document.fonts.load('30px "BG Baslik"','ABC')),say(document.fonts.load('30px "BG Baslik"','ğşİ')),say(Promise.resolve())]),new Promise(r=>setTimeout(r,4000))]);
 boyut();
-Promise.all([yaziGelsin,...['cephe','duvar','tezgah','tezgah-uzun','alet-mercek','alet-bez','alet-miknatis','alet-asit','alet-canta'].map(a=>say(sahneYukle(a))),...Array.from({length:MODEL_SAYI},(_,i)=>say(resimYukle(i).catch(()=>resimYukle(i))))]).then(()=>{
+Promise.all([yaziGelsin,...['cephe','duvar','tezgah','tezgah-uzun','alet-mercek','alet-bez','alet-miknatis','alet-asit','alet-canta','alet-kalem','alet-isik'].map(a=>say(sahneYukle(a))),...Array.from({length:MODEL_SAYI},(_,i)=>say(resimYukle(i).catch(()=>resimYukle(i))))]).then(()=>{
  boyut();G.ekran='giris';requestAnimationFrame(kare);
  // Oyun çizimleri girişte sırayla hazırlanır, ilk müşteri gelince takılmaz
- const is=[()=>bg.oyun||kat('oyun',arkaOyun),...KISILER.map(k=>()=>kisiGovde(k))];const s=()=>{const f=is.shift();if(f){f();setTimeout(s,60)}};setTimeout(s,300);
+ const is=[()=>bg[oyunAd()]||kat(oyunAd(),arkaOyun),...KISILER.map(k=>()=>kisiGovde(k))];const s=()=>{const f=is.shift();if(f){f();setTimeout(s,60)}};setTimeout(s,300);
 });

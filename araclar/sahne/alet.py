@@ -2,9 +2,9 @@
 import sys;from ortak import *
 import cv2
 ad=sys.argv[1];sifirla()
-OL={'mercek':(300,300,900),'bez':(76,66,456),'miknatis':(68,72,408),'asit':(60,124,480),'canta':(490,380,1470)}[ad]
-w,h,px=OL;s=kur(px,round(px*h/w),48,maruz={'miknatis':-1.0,'canta':-.95,'asit':-.75}.get(ad,-.45));s.render.film_transparent=True;s.render.image_settings.color_mode='RGBA';dunya((1,.90,.76),.55)
-K=100. if ad in('mercek','canta') else 30.
+OL={'mercek':(300,300,900),'bez':(76,66,456),'miknatis':(68,72,408),'asit':(60,124,480),'canta':(490,380,1470),'kalem':(150,34,900),'isik':(300,300,900)}[ad]
+w,h,px=OL;s=kur(px,round(px*h/w),48,maruz={'miknatis':-1.0,'canta':-.95,'asit':-.75,'isik':-.7,'kalem':-.6}.get(ad,-.45));s.render.film_transparent=True;s.render.image_settings.color_mode='RGBA';dunya((1,.90,.76),.55)
+K=100. if ad in('mercek','canta','isik') else 30.
 def kap(pts,z0,z1,m,bev=.03,n=3):  # duz sekli kalinlastir
     b=bmesh.new();vs=[b.verts.new((x,y,z0)) for x,y in pts];f=b.faces.new(vs);r=bmesh.ops.extrude_face_region(b,geom=[f]);bmesh.ops.translate(b,vec=(0,0,z1-z0),verts=[v for v in r['geom'] if isinstance(v,bmesh.types.BMVert)]);bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('k');b.to_mesh(me);b.free();me.materials.append(m);o=bpy.data.objects.new('k',me);bpy.context.collection.objects.link(o)
     if bev:k=o.modifiers.new('b','BEVEL');k.width=bev;k.segments=n;k.limit_method='ANGLE';k.angle_limit=.6
@@ -56,6 +56,21 @@ elif ad=='asit':
     for i in range(36):
         a=math.tau*i/36;o=kut(-.012,.012,1.05,1.35,-.012,.012,pr,0);o.location=(.392*math.cos(a),1.2,.392*math.sin(a))
     t([(.22,1.40),(.245,1.45),(.262,1.53),(.27,1.62),(.27,1.74),(.262,1.84),(.242,1.93),(.21,2.0),(.165,2.055),(.10,2.10),(.05,2.117),(0,2.12)],lk)
+elif ad=='kalem': # elmas kalemi: ucu solda, gostergesi ustte
+    gv=mal('gv','#1b1d22','#2c2f36',rough=.35,olc=4,coat=.5);pr=mal('pr','#a87430','#d8a850',rough=.28,metal=1,olc=6);ce=mal('ce','#b4b8bb','#dfe2e3',rough=.2,metal=1,olc=8)
+    def t(P,m):o=torna(P,m,64);o.rotation_euler=(0,math.pi/2,0);return o
+    t([(.0,-2.42),(.035,-2.40),(.05,-2.1),(.06,-1.95)],ce);t([(.06,-1.95),(.17,-1.72),(.24,-1.5)],ce);t([(.24,-1.5),(.30,-1.46),(.30,-1.36),(.27,-1.32)],pr)
+    t([(.27,-1.32),(.34,-1.1),(.38,-.6),(.38,1.5),(.36,1.62)],gv);t([(.38,1.62),(.40,1.66),(.40,1.80),(.37,1.84)],pr);t([(.36,1.84),(.36,2.2),(.30,2.32),(.14,2.38),(0,2.39)],gv)
+    kap(yk(-.72,1.1,-.13,.13,.12),.30,.40,mal('ek','#0a0d10',rough=.25,coat=.8),.015)
+    for i in range(6):o=torna([(.055,0),(.05,.02),(0,.03)],mal('ld','#26332c','#30413a',rough=.3),20);o.location=(-.55+i*.29,0,.40)
+elif ad=='isik': # tas isigi: siyah halka, icinde kucuk isiklar
+    gv=mal('gv','#16181c','#2a2d33',rough=.38,olc=4,coat=.45);pr=mal('pr','#a87430','#d8a850',rough=.28,metal=1,olc=6);lb=mal('lb','#fff2d0',emis=7)
+    torna([(.715,-.05),(.72,.05),(.75,.10),(.90,.12),(.955,.09),(.97,.0),(.96,-.06)],gv,120);torna([(.955,.07),(.985,.06),(.99,.0),(.985,-.05)],pr,120);torna([(.705,.03),(.715,.07),(.735,.08)],pr,120)
+    for i in range(20):
+        a=math.tau*(i+.5)/20;o=torna([(.034,0),(.03,.022),(0,.03)],lb,16);o.location=(.83*math.cos(a),.83*math.sin(a),.115)
+    a=-math.pi/2+.62;R=Matrix.Rotation(a-math.pi/2,4,'Z')@Matrix.Rotation(-math.pi/2,4,'X')
+    for P,m in(([(0,.94),(.11,.94),(.12,1.0),(.11,1.05)],pr),([(.11,1.05),(.13,1.12),(.14,1.5),(.13,1.62)],gv),([(.13,1.62),(.135,1.64),(.12,1.69),(0,1.70)],pr)):
+        o=torna(P,m,40);o.matrix_world=R
 else: # canta: govde 458x328, oyundaki gozlerle ayni yerde uc yuva
     dr=mal('dr','#5a2c14','#8a4f2a',rough=.52,olc=2.4,bump=.45,bolc=26,coat=.25);dk2=mal('dk2','#4a2410','#6e3c1e',rough=.5,olc=3,bump=.4,bolc=26,coat=.3);pr=mal('pr','#a87430','#d8a850',rough=.3,metal=1,olc=5);ip=mal('ip','#d9b87c',rough=.9);kd=mal('kd','#14254a','#1e3560',rough=.95,olc=4,sheen=.5,bump=.12,bolc=80)
     G,Y=2.29,1.64;oy=-.12

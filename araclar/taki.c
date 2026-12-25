@@ -39,14 +39,36 @@ typedef V(*Egri)(float);
 static void diz(Egri f,int n,V up,float t0,float t1,int kivir){/* eşit aralıkla */float L[2001];V o=f(t0);L[0]=0;for(int i=1;i<=2000;i++){V q=f(t0+(t1-t0)*i/2000.f);L[i]=L[i-1]+len(sub(q,o));o=q;}
  int j=0;for(int i=0;i<n;i++){float h=L[2000]*(i+.5f)/n;while(j<1999&&L[j+1]<h)j++;float t=t0+(t1-t0)*(j+(h-L[j])/(L[j+1]-L[j]+1e-6f))/2000.f;V c=f(t),e=sub(f(t+.002f),f(t-.002f));bakla(c,e,up,kivir?PI/2-.62f:(i&1)*PI/2);}}
 /* ---- modeller ---- */
-static int M;static float EA=0,EB=0; /* bakış */
+static float EA=0,EB=0; /* bakış */
 static V kolyeE(float t){float a=PI*(1.f-t);return v(cosf(a)*49,28-sinf(a)*36+8*(fabsf(cosf(a))>.0?powf(fabsf(cosf(a)),6):0),sinf(t*9)*.4f);}
 static V kunyeE(float t){float a=PI/2+.60f+t*(2*PI-1.20f);return v(cosf(a)*46.5f,0,sinf(a)*46.5f);}
 static V bilekE(float t){float a=t*2*PI;return v(cosf(a)*46,0,sinf(a)*46);}
 static inline float cicek(V p,float r,int n,float kal){/* taç yapraklar, z öne */float a=atan2f(p.y,p.x),w=2*PI/n;float k=roundf(a/w)*w;V q=rz(p,-k);q.x-=r*.6f;q.z-=q.x*q.x*.02f;float d=elp(q,r*.46f,r*.31f,kal);
  float cz=fabsf(q.y)-.18f;(void)cz;d+=.5f*expf(-q.y*q.y*3.f)*ss(r*.42f,r*.1f,fabsf(q.x))*.8f;return d;}
 static inline float boncuk(V p,float R,int n,float r){float a=atan2f(p.y,p.x),w=2*PI/n;a=kat(a,w);float h=l2(p.x,p.y);return len(v(h*cosf(a)-R,h*sinf(a),p.z))-r;}
-static float harita(V p){
+/* ---- taşlar: düz yüzlü kesimler. q: taşın kendi uzayı, z tablaya bakar ---- */
+static inline float pirlanta(V q,float R){float a=atan2f(q.y,q.x),r=l2(q.x,q.y),w=2*PI/8;float c1=r*cosf(kat(a,w)),c2=r*cosf(kat(a+w/4,w/2)),c3=r*cosf(kat(a+w/2,w));
+ float d=mx(q.z-.31f*R,r-R);d=mx(d,(c1-R)*.566f+(q.z-.03f*R)*.824f);d=mx(d,(c2-R)*.70f+(q.z-.03f*R)*.714f);d=mx(d,(c3-R*.80f)*.42f+(q.z-.215f*R)*.907f);
+ d=mx(d,(c1-R)*.653f-(q.z+.03f*R)*.757f);d=mx(d,(c2-R)*.69f-(q.z+.03f*R)*.724f);return d;}
+static inline float basamak(V q,float a,float b,float c){/* zümrüt kesim */float x=fabsf(q.x),y=fabsf(q.y),o=mx(mx(x-a,y-b),(x+y-a-b+c)*.707f),z=q.z,R=mn(a,b);float d=mx(o,z-.34f*R);
+ d=mx(d,o*.80f+(z-.03f*R)*.60f);d=mx(d,(o+.20f*R)*.60f+(z-.18f*R)*.80f);d=mx(d,o*.80f-(z+.03f*R)*.60f);d=mx(d,(o+.28f*R)*.68f-(z+.38f*R)*.733f);d=mx(d,(o+.62f*R)*.52f-(z+.70f*R)*.854f);return d;}
+static inline float damlaK(V q,float R){/* damla kesim: üstü sivrilen pırlanta */float y=q.y;float t=y>0?1.f+.55f*y/R:1.f;V e=v(q.x*(y>0?1.f+.30f*(y/R)*(y/R):1),y>0?y/1.45f:y,q.z);(void)t;return pirlanta(e,R)*.72f;}
+static V yuzukB(V p){/* yüzük başı: taş yukarı bakar */return v(p.x,-(p.z),p.y);}
+static int M;
+static float tas(V p,int*yan){float d=1e9,e;*yan=0;
+ #define ANA(x) {e=(x);if(e<d){d=e;*yan=0;}}
+ #define YAN(x) {e=(x);if(e<d){d=e;*yan=1;}}
+ switch(M){
+ case 15:ANA(pirlanta(yuzukB(sub(p,v(0,21.5f,0))),12.2f));break;
+ case 16:ANA(basamak(yuzukB(sub(p,v(0,19.5f,0))),12.2f,9.0f,3.2f));for(int s=-1;s<=1;s+=2){V q=rz(sub(p,v(s*17.4f,14.4f,0)),s*.62f);YAN(pirlanta(yuzukB(q),4.5f));}break;
+ case 17:{V q=sub(p,v(0,-27,3.f));ANA(pirlanta(q,10.2f));float a=atan2f(q.y,q.x),h=l2(q.x,q.y),w=2*PI/18;a=kat(a,w);YAN(pirlanta(v(h*cosf(a)-13.9f,h*sinf(a),q.z+.6f),2.15f));YAN(pirlanta(sub(p,v(0,-8.4f,2.6f)),2.7f));}break;
+ case 18:for(int s=-1;s<=1;s+=2){V q=sub(p,v(s*24,0,0));YAN(pirlanta(sub(q,v(0,25,2.5f)),5.4f));ANA(damlaK(sub(q,v(0,-11,3)),10.6f));}break;
+ case 19:{V q=sub(p,v(-3,7,0));ANA(pirlanta(sub(q,v(0,0,6.6f)),7.6f));float a=atan2f(q.y,q.x),h=l2(q.x,q.y),w=2*PI/6;a=kat(a-PI/6,w);YAN(pirlanta(v(h*cosf(a)-17.f,h*sinf(a),q.z-3.9f),2.5f));}break;
+ case 20:{float a=atan2f(p.z,p.x),h=l2(p.x,p.z),w=2*PI/32,k=kat(a,w);float x=h*cosf(k)-47.f,t=h*sinf(k);int i=(int)roundf(a/w);V q=v(t,p.y,x-.9f);if(((i%2)+2)%2==0){ANA(pirlanta(q,4.35f))}else YAN(pirlanta(q,4.35f));}break;
+ }return d;}
+static float metal(V p);
+static float harita(V p){float d=metal(p);if(M>=15){int y;d=mn(d,tas(p,&y)*.9f);}return d;}
+static float metal(V p){
  float a,h,d=1e9;
  switch(M){
  case 0:{/* burma bilezik */a=atan2f(p.z,p.x);h=l2(p.x,p.z)-45;float q=atan2f(p.y,h)+a*9;/* üç kol */float r=l2(h,p.y);q=kat(q,2*PI/3);d=l2(r*cosf(q)-4.1f,r*sinf(q))-4.5f;
@@ -97,6 +119,19 @@ static float harita(V p){
  case 13:{/* künye */d=zincir(p);a=atan2f(p.z,p.x);h=l2(p.x,p.z);float k=a-PI/2;float kx=k*47,y=p.y;float g=kutu(kx,y,25,7.6f,3.0f);float pl=l2(mx(g+.8f,0),mx(fabsf(h-47)-.9f,0))-.8f;d=mn(d,pl);float g2=kutu(kx,y,22.6f,5.4f,1.8f);d=mn(d,l2(g2,h-48.5f)-.55f);
   for(int s=-1;s<=1;s+=2)d=mn(d,l2(l2(kx-s*25.8f,y)-2.6f,h-47)-.95f);return d*.62f;}
  case 14:{/* kalın zincir bileklik, kilitli */d=zincir(p);a=atan2f(p.z,p.x);h=l2(p.x,p.z);float kx=(a-PI/2)*47,y=p.y;float g=l2(mx(kutu(kx,y,8.2f,6.4f,2.2f),0),mx(fabsf(h-47)-1.8f,0))-1.2f;d=mn(d,g);d=mn(d,l2(kutu(kx,y,6.2f,4.4f,1.4f),h-50.f)-.5f);return d*.62f;}
+ case 15:case 16:{/* tek taş ve üç taş yüzük: halka xy düzleminde, taş yukarı bakar */float r=l2(p.x,p.y+13);a=atan2f(p.y+13,p.x);float o=ss(.35f,1.35f,sinf(a));float en=2.7f+(M==16?1.4f:-.5f)*o;d=l2(mx(fabsf(r-24)-.7f,0),mx(fabsf(p.z)-en+1.3f,0))-1.5f;
+  float n=M==15?6:4;V t=v(0,M==15?21.5f:19.5f,0);if(M==15){V q=yuzukB(sub(p,t));float b=atan2f(q.y,q.x),hh=l2(q.x,q.y);b=kat(b,2*PI/n);V c=v(hh*cosf(b),hh*sinf(b),q.z);d=smin(d,boru(c,v(3.2f,0,-10.5f),v(11.6f,0,-1.5f),1.15f),1.2f);d=mn(d,boru(c,v(11.8f,0,-1.5f),v(12.1f,0,1.3f),1.25f));d=mn(d,boru(c,v(12.1f,0,1.4f),v(10.6f,0,2.6f),1.05f));d=mn(d,l2(hh-7.4f,q.z+6.2f)-.95f);}
+  else{V q=yuzukB(sub(p,t));float x=fabsf(q.x),y=fabsf(q.y);V c=v(x,y,q.z);d=smin(d,boru(c,v(5,3,-9.5f),v(10.9f,7.7f,-1),1.2f),1.2f);d=mn(d,boru(c,v(10.9f,7.7f,-1),v(10.9f,7.7f,1.6f),1.35f));d=mn(d,boru(c,v(10.9f,7.7f,1.8f),v(9.6f,6.6f,2.8f),1.15f));d=mn(d,l2(kutu(q.x,q.y,8.6f,6.2f,2),q.z+5)-.9f);
+   for(int s=-1;s<=1;s+=2){V e=yuzukB(rz(sub(p,v(s*17.4f,14.4f,0)),s*.62f));float hh=l2(e.x,e.y);float cup=mx(fabsf(hh-(3.9f+.25f*(e.z+1)))-.75f,fabsf(e.z+1.8f)-2.2f);d=mn(d,cup);float b=kat(atan2f(e.y,e.x),PI/2);d=mn(d,len(v(hh*cosf(b)-4.5f,hh*sinf(b),e.z-.5f))-1.0f);}}return d*.62f;}
+ case 17:{d=zincir(p);V q=sub(p,v(0,-27,3));h=l2(q.x,q.y);a=atan2f(q.y,q.x);d=mn(d,mx(fabsf(h-10.9f)-.75f,fabsf(q.z+.8f)-1.6f));d=mn(d,mx(fabsf(h-13.9f)-2.5f,fabsf(q.z+2.1f)-1.3f));d=mn(d,l2(h-16.6f,q.z+1.0f)-.85f);
+  float b=kat(a+PI/4,PI/2);d=mn(d,len(v(h*cosf(b)-10.3f,h*sinf(b),q.z-1.3f))-1.25f);float w=2*PI/18;b=kat(a+w/2,w);d=mn(d,len(v(h*cosf(b)-13.9f,h*sinf(b),q.z+.2f))-.62f);
+  V k=sub(p,v(0,-8.4f,2.6f));d=mn(d,mx(l2(k.x,k.y)-3.6f,fabsf(k.z+1.2f)-1.2f));d=mn(d,l2(l2(k.x,k.y-4.6f)-2.0f,k.z*.8f+1)-.8f);return d*.62f;}
+ case 18:{for(int s=-1;s<=1;s+=2){V q=sub(p,v(s*24,0,0));V k=sub(q,v(0,25,2.5f));float hh=l2(k.x,k.y);d=mn(d,mx(hh-6.4f,fabsf(k.z+1.6f)-1.3f));float b=kat(atan2f(k.y,k.x)+PI/4,PI/2);d=mn(d,len(v(hh*cosf(b)-5.3f,hh*sinf(b),k.z-.7f))-1.05f);d=mn(d,l2(l2(q.x,q.y-16.2f)-2.1f,q.z-.6f)-.75f);d=mn(d,l2(l2(q.y-11.f,q.z-.8f)-1.9f,q.x)-.7f);
+   V e=sub(q,v(0,-11,3));float y=e.y>0?e.y/1.45f:e.y,x=e.x*(e.y>0?1+.30f*(e.y/10.6f)*(e.y/10.6f):1);float o=(l2(x,y)-11.6f)*.72f;d=mn(d,l2(mx(fabsf(o)-.35f,0),mx(fabsf(e.z+.6f)-.9f,0))-.7f);d=mn(d,mx(o,fabsf(e.z+6)-.8f));float al=atan2f(y,x),n=2*PI/30,kk=kat(al,n)*13.2f;d=mn(d,len(v((l2(x,y)-13.4f)*.8f,kk,e.z+.8f))-1.05f);d=mn(d,len(sub(e,v(0,-15.4f,-.4f)))-1.6f);}return d*.55f;}
+ case 19:{/* çiçek broş: altı yaprak, sap ve iki yaprakçık */V q=sub(p,v(-3,7,0));for(int kat_=0;kat_<2;kat_++){V u=rz(q,kat_?PI/6:0);u.z-=kat_?0:2.2f;float r=kat_?25:20,w=2*PI/6;float aa=atan2f(u.y,u.x),k=roundf(aa/w)*w;V e=rz(u,-k);e.x-=r*.58f;float cuk=.030f*e.y*e.y+.012f*e.x*e.x;e.z-=cuk;float g=elp(e,r*.44f,r*.30f,1.5f);g+=.35f*cosf(e.y*2.3f+(e.y>0?1:-1)*e.x*.28f)*ss(r*.44f,r*.2f,fabsf(e.x));d=mn(d,g);d=mn(d,boru(e,v(-r*.4f,0,.6f),v(r*.33f,0,1.4f),.55f));}
+  h=l2(q.x,q.y);d=mn(d,mx(h-8.6f,fabsf(q.z-4.6f)-1.5f));d=mn(d,boncuk(sub(q,v(0,0,6.2f)),9.2f,20,1.05f));float b=kat(atan2f(q.y,q.x)-PI/6,2*PI/6);V c=v(h*cosf(b)-17,h*sinf(b),q.z-3.6f);d=mn(d,mx(l2(c.x,c.y)-3.1f,fabsf(c.z+.5f)-.9f));
+  V f=p;f.x-=.018f*(p.y+16)*(p.y+16)*(p.y<-10?1:0)-0;d=mn(d,mx(l2(f.x-1.f,f.z+1.f)-1.35f,fabsf(p.y+22)-19));for(int s=-1;s<=1;s+=2){V e=sub(p,v(s*10.5f+5,-29.f+s*2,0));e=rz(e,s>0?.75f:2.35f);float g=elp(e,10.5f,4.6f,1.5f)+.3f*cosf(e.x*1.5f+fabsf(e.y)*1.4f);d=mn(d,g);d=mn(d,boru(e,v(-10,0,1),v(8,0,1.2f),.5f));}return d*.55f;}
+ case 20:{/* su yolu bileklik */a=atan2f(p.z,p.x);h=l2(p.x,p.z);float w=2*PI/32,k=kat(a,w),x=h*cosf(k)-47.f,t=h*sinf(k);d=mx(kutu(t,p.y,4.3f,4.6f,1.f),fabsf(x+2.f)-1.5f)*.9f;d=mn(d,mx(kutu(fabsf(t)-4.6f,p.y,1.3f,2.2f,.6f),fabsf(x+1.8f)-1.1f)*.9f);d=mn(d,len(v(x-.7f,fabsf(t)-3.5f,fabsf(p.y)-3.5f))-1.15f);return d*.62f;}
  }
  return d;
 }
@@ -114,6 +149,12 @@ static float ortam(V r){/* kamera uzayı */
  L+=.16f*ss(.55f,1,r.z);return L;}
 static inline V kam(V d){return v(dot(d,U),dot(d,Wy),-dot(d,D));}
 static float rast(unsigned *s){*s=*s*1664525u+1013904223u;return (*s>>8)/16777216.f;}
+/* taşın içi: ışın kırılıp girer, yüzlerde yansır, çıkınca kuyumcu ışığını görür */
+static V tasN(V p){float e=.012f;int y;float a=tas(add(p,v(e,-e,-e)),&y),b=tas(add(p,v(-e,-e,e)),&y),c=tas(add(p,v(-e,e,-e)),&y),d=tas(add(p,v(e,e,e)),&y);return norm(v(a-b-c+d,-a-b+c+d,-a+b-c+d));}
+static int kir(V d,V n,float e,V*o){float c=-dot(d,n),k=1-e*e*(1-c*c);if(k<0)return 0;*o=norm(add(mul(d,e),mul(n,e*c-sqrtf(k))));return 1;}
+static float parlak(V p,V D0){V n=tasN(p);float c=mx(-dot(D0,n),0),F=.15f+.85f*powf(1-c,5);V r=sub(D0,mul(n,2*dot(D0,n)));float L=F*ortam(kam(norm(r)))*1.25f;V d;if(!kir(D0,n,1/2.2f,&d))return L;V q=sub(p,mul(n,.05f));float kuv=1-F,ic=0;
+ for(int s=0;s<7;s++){float t=0;int y;for(int i=0;i<90;i++){float h=-tas(add(q,mul(d,t)),&y);if(h<.004f)break;t+=mx(h,.01f);if(t>60)break;}V u=add(q,mul(d,t));V m=mul(tasN(u),-1);V o;if(kir(d,m,2.2f,&o)){float w=ortam(kam(o));w=w*w*1.15f;float g=1-powf(1-fabsf(dot(d,m)),3);ic+=kuv*w*g;kuv*=1-g*.85f;if(kuv<.06f)break;}d=norm(sub(d,mul(m,2*dot(d,m))));q=add(u,mul(m,.03f));kuv*=.95f;}
+ return L+ic+.05f;}
 int main(int c,char**ar){
  M=atoi(ar[1]);int N=c>3?atoi(ar[3]):4;/* N*N örnek */const int GW=660,GH=560;const float O=5;
  float yk=0;
@@ -122,14 +163,18 @@ int main(int c,char**ar){
  if(M==6){EA=.22f;EB=0;}
  if(M>=7&&M<=9){BR=1.95f;BL=1.25f;BT=.78f;if(M==9){BR=1.7f;BL=1.f;BT=.7f;}diz(kolyeE,M==9?53:46,v(0,0,1),0,1,0);}
  if(M==12)EA=.12f;
+ if(M==15||M==16){EA=-.66f;EB=-.42f;yk=1;}
+ if(M==17){BR=1.7f;BL=1.f;BT=.68f;diz(kolyeE,54,v(0,0,1),0,1,0);}
+ if(M==19){EA=.16f;EB=-.14f;}
+ if(M==20)EA=-.62f;
  if(M==13){EA=-.72f;BR=2.9f;BL=1.6f;BT=1.25f;diz(kunyeE,37,v(0,1,0),0,1,1);}
  if(M==14){EA=-.80f;BR=3.9f;BL=1.5f;BT=1.75f;diz(bilekE,35,v(0,1,0),.25f+.034f,1.25f-.034f,1);}
  U=dondur(v(1,0,0));Wy=dondur(v(0,1,0));D=dondur(v(0,0,-1));
- int SW=GW*N,SH=GH*N;float*L=calloc(SW*SH,4),*A=calloc(SW*SH,4),*Z=malloc(SW*SH*4);
+ int SW=GW*N,SH=GH*N;float*L=calloc(SW*SH,4),*A=calloc(SW*SH,4),*Z=malloc(SW*SH*4);unsigned char*TM=calloc(SW*SH,1);
  #pragma omp parallel for schedule(dynamic,8)
  for(int y=0;y<SH;y++)for(int x=0;x<SW;x++){unsigned sd=(y*7919u+x)*2654435761u+12345u;rast(&sd);
   float X=((x+.5f)/N-GW/2.f)/O,Y=-((y+.5f)/N-GH/2.f)/O+yk;V o=add(add(mul(U,X),mul(Wy,Y)),mul(D,-90));float e,t=yuru(o,D,180,&e);int i=y*SW+x;Z[i]=1e6;if(t<0)continue;Z[i]=t;
-  V p=add(o,mul(D,t)),n=normal(p);
+  V p=add(o,mul(D,t));if(M>=15){int yn;if(tas(p,&yn)<metal(p)+.004f){L[i]=parlak(p,D);A[i]=1;TM[i]=yn?2:1;continue;}}V n=normal(p);
   /* oyuk: yakın çevre ne kadar kapalı */float ao=0,k=1;for(int j=1;j<=5;j++){float h=j*.75f;ao+=k*mx(h*.6f-harita(add(p,mul(n,h))),0)/(h*.6f);k*=.72f;}ao=1-cl(ao/2.9f,0,1);
   V d=D;float isik=0,kuv=1;V q=p,m=n;for(int s=0;s<3;s++){V r=sub(d,mul(m,2*dot(d,m)));float pr=s==0?.055f:.10f;r=norm(add(r,v((rast(&sd)-.5f)*pr,(rast(&sd)-.5f)*pr,(rast(&sd)-.5f)*pr)));V b=add(q,mul(m,.09f));float ee,tt=yuru(b,r,70,&ee);if(tt<0){isik=ortam(kam(r))*kuv;break;}q=add(b,mul(r,tt));m=normal(q);d=r;kuv*=.80f;isik=.12f*kuv;}
   V nk=kam(n);float yay=mx(dot(nk,norm(v(-.45f,.7f,.55f))),0);isik=isik*.80f+.20f*(yay*.8f+.15f);isik*=.45f+.55f*ao;L[i]=isik;A[i]=ao;}
@@ -139,4 +184,5 @@ int main(int c,char**ar){
    /* kontur: dış kenar ve derinlik sıçraması */float nz=1e6,fz=0;for(int b=-R;b<=R;b+=mx(1,R/3))for(int aa=-R;aa<=R;aa+=mx(1,R/3)){if(aa*aa+b*b>R*R)continue;int xx=X+aa,yy=Y+b;if(xx<0||yy<0||xx>=SW||yy>=SH)continue;float zz=Z[yy*SW+xx];if(zz<nz)nz=zz;if(zz>fz)fz=zz;}
    if(z>1e5){if(nz<1e5){k+=1;w+=1;}}else{w+=1;float s=ss(2.4f,6,z-nz)*.85f;k+=s;l+=L[q];a+=A[q];}}
   float n=N*N;unsigned char*o=out+(y*GW+x)*4;float ic=mx(w-0,1e-3);float dolu=0;for(int j=0;j<N;j++)for(int i=0;i<N;i++)dolu+=Z[(y*N+j)*SW+x*N+i]<1e5;o[0]=dolu?cl(l/dolu*205,0,255):0;o[1]=dolu?cl(a/dolu*255,0,255):0;o[2]=cl(k/ic*255,0,255);o[3]=cl(w/n*255,0,255);}
- FILE*f=fopen(ar[2],"wb");fwrite(out,1,GW*GH*4,f);fclose(f);return 0;}
+ FILE*f=fopen(ar[2],"wb");fwrite(out,1,GW*GH*4,f);
+ /* taş örtüsü: ana taş, yan taşlar */if(M>=15)for(int t=1;t<=2;t++)for(int y=0;y<GH;y++)for(int x=0;x<GW;x++){int k=0;for(int j=0;j<N;j++)for(int i=0;i<N;i++)k+=TM[(y*N+j)*SW+x*N+i]==t;fputc(k*255/(N*N),f);}fclose(f);return 0;}

@@ -3,7 +3,7 @@
 const BASARIM=[
  {k:'alis',ad:'Alıcı',b:[10,50,200],is:n=>n+' takı satın al'},
  {k:'satis',ad:'Vitrin Ustası',b:[10,50,200],is:n=>'Vitrinden '+n+' takı sat'},
- {k:'sahte',ad:'Keskin Göz',b:[1,10,40],is:n=>n+' kaplama takıyı yakala'},
+ {k:'sahte',ad:'Keskin Göz',b:[1,10,40],is:n=>n+' sahte takı ya da taş yakala'},
  {k:'ayar',ad:'Mihenk Ustası',b:[5,40,150],is:n=>n+' takının ayarını doğru bil'},
  {k:'tam',ad:'Eli Terazi',b:[2,15,60],is:n=>n+' kez gramı tam tuttur'},
  {k:'parlat',ad:'Pırıl Pırıl',b:[5,30,100],is:n=>n+' takıyı bezle parlat'},

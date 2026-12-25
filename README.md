@@ -21,7 +21,7 @@ Derleme adımı yok: `index.html` doğrudan açılır (yerelde bir web sunucusuy
 | `js/ses.js`, `js/titresim.js` | Ses ve müzik çalma; iPhone titreşim desenleri (ses adlarıyla aynı adda) |
 | `js/basarim.js` | Başarımlar (14, 18, 22 ayar mühür), ayarlar penceresi |
 | `js/giris.js` | Dokunma, boyutlandırma, döngü |
-| `gorsel/` | 15 takının ışıklı resmi (`araclar/taki.py`); dükkân, tezgâh, aletler ve toptancı çantası (`araclar/sahne/`, Blender) |
+| `gorsel/` | 21 takının ışıklı resmi, altısı taşlı (`araclar/taki.py`); dükkân, tezgâh, aletler ve toptancı çantası (`araclar/sahne/`, Blender) |
 | `ses/` | Sesler ve müzik, müzik `araclar/ses.py`, efektler gerçek kayıtlardan `araclar/ses_kayit.py` ile hazırlanır, kaynaklar `ses/KAYNAKLAR.md` |
 | `font/` | Yeseva One ve Alegreya Sans (OFL). Alegreya Sans'ın rakamları düz hâle getirildi |
 

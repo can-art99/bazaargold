@@ -55,13 +55,15 @@ function carsi(x,y,w,h,o={}){
 }
 /* ---- oyun ekranının arkası ---- */
 const KAPI={x:278,w:584};
-const levhaBoy=()=>Math.round((TZ-104)*.76);
+const levhaBoy=()=>Math.round((TZ-104)*(acik('kalem')?.68:.76)),oyunAd=()=>'oyun'+(acik('kalem')?acik('isik')?2:1:0);
 function arkaOyun(){
  // duvar, carsi ve dolap: hazir sahne resmi (gorsel/duvar.webp), 1500x298 birim, alti tezgaha oturur
  const k=(TZ-60)/298;g.fillStyle='#2a1a10';g.fillRect(-ex,-ey,W+2*ex,TZ+ey);g.drawImage(SAHNE.duvar,-110,60,1500,298*k);
  const L=levhaBoy();cizgi('M62,70L62,94M206,70L206,94',1.6,'#1c1511');{const p=kutu(18,92,232,L,4);dusGolge(p,4,8,12,'rgba(20,8,2,.55)');g.fillStyle=dikey(92,92+L,'#2b2522','#191513');g.fill(p);const q=kutu(23,97,222,L-10,2);g.fillStyle='#0d0c0b';g.fill(q);icGolge(q,1,2,5,'rgba(0,0,0,.9)');icGolge(p,.6,1,1,'rgba(255,235,205,.28)')}
- takimRafi(16,98+L,236,TZ-L-112);
+ acik('kalem')?tasRafi():takimRafi(16,98+L,236,TZ-L-112);
 }
+/* Taş aletlerinin rafı: elmas kaleminin ve taş ışığının yuvaları. Aletler aletler() içinde çizilir */
+function tasRafi(){for(const k of['kalem','isik'])if(acik(k)){const q=YR.raf(k),x=q.x-q.w/2,y=q.y-q.h/2,p=kutu(x,y,q.w,q.h,6);dusGolge(p,2,4,7);ahsap(p,x,y,q.w,q.h,{c:'#4a2a16',c2:'#6b4024',d:3});const i=kutu(x+5,y+5,q.w-10,q.h-10,4);kadife(i,x+5,y+5,q.w-10,q.h-10,'#123c33');kontur(i,1,'#0a1f1a')}}
 /* Usta takımları: çekiç, pense, eğe, yüzük ölçüsü, cımbız */
 function takimRafi(x,y,w,h){
  {const p=kutu(x+4,y+5,w-8,6,2);dusGolge(p,2,4,5);ahsap(p,x,y+5,w,6,{d:1.5})}g.save();g.beginPath();g.rect(x,y,w,h);g.clip();const k=h/52;

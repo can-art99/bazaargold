@@ -55,28 +55,28 @@ function giris(){
  const k=kayitVar(),by=H-94;
  if(k){dugme(294,by+2,206,64,'Devam et',()=>{Ses.cal('tikla');devamEt()},{b:27});dugme(512,by+2,154,64,'Yeni oyun',()=>{Ses.cal('tikla');yeniOyun()},{t:'ikincil',b:21})}
  else dugme(294,by+2,372,64,'Dükkânı aç',()=>{Ses.cal('tikla');yeniOyun()},{b:31});
- Y('Deneme: güne atla',834,by+4,15,'#e9d9b8','center',700);for(let q=1;q<6;q++)dugme(692+(q-1)*58,by+18,50,48,q+'',()=>{Ses.cal('tikla');yeniOyun(q)},{t:'altin',b:23});
+ Y('Deneme: güne atla',834,by+4,15,'#e9d9b8','center',700);[1,3,5,6,7,10].forEach((q,i)=>dugme(692+i*48,by+18,43,48,q+'',()=>{Ses.cal('tikla');yeniOyun(q)},{t:'altin',b:q>9?20:23}));
  for(const[x,s,k,ic]of[[166,'Başarımlar','basarim',(X,Y0)=>ayarMuhru(X,Y0-13,3,.8)],[1026,'Ayarlar','ayar',(X,Y0)=>cark(X,Y0-13,20,'#4a2608')]])dugme(x,by-10,88,88,'',penAc(k),{t:'altin',ic:(X,Y0)=>{ic(X,Y0);sigdir(s,X,Y0+23,14.5,70,'#4a2608')}});
 }
 /* ---- Sabah: günün notu, altın fiyatı ve toptancının çantası ---- */
 const kurdele=(x,y,s)=>hazir('kur'+s,x,y,[-10,-8,206,120],()=>{const p=P2('M0,0H184V74L92,98L0,74Z');dusGolge(p,2,6,9,'rgba(0,0,0,.5)');kadife(p,0,0,184,98,RK.yakut);kontur(p,1.2,'#3d0815');kontur(P2('M7,-2V69L92,91L177,69V-2'),1.5,'#e0ac4a');pirincCubuk(-6,-4,196,8,3);Y(s,92,44,34,'#ffe9ad')});
 function sabahCiz(){
- ser('oyun',arkaOyun);levha();ser('tezgah'+(acik('mihenk')?1:0)+(acik('miknatis')?1:0),()=>arkaTezgah());perde(.5);
+ ser(oyunAd(),arkaOyun);levha();ser('tezgah'+(acik('mihenk')?1:0)+(acik('miknatis')?1:0),()=>arkaTezgah());perde(.5);
  const N=NOT[G.gun]||SERBEST,top=G.toptan.length,h=Math.min(H-60,top?520:450),y=(H-h)/2-4,x=110,w=1060;
  kart(x,y,w,h);kurdele(x+36,y-10,G.gun+'. gün');
  Y(N[0],x+248,y+50,36,INK,'left');
  // sol: not ve yeni alet
  const sol=x+46,ns=top?468:556;let yy=y+118;for(const s of N.slice(1))for(const l of sar(s,23,ns,500)){Y(l,sol,yy,23,'#5d3d24','left',500);yy+=30}
- const yeni={1:['buyutec','bez'],2:['mihenk'],3:['miknatis']}[G.gun];
+ const yeni={1:['buyutec','bez'],2:['mihenk'],3:['miknatis'],6:['kalem'],7:['isik']}[G.gun];
  if(yeni){yy+=16;const bh=112;hazir('yeni'+ns+yeni.length,sol,yy,[-6,-4,ns+12,bh+16],()=>{const p=levhaYol(0,0,ns,bh,10);dusGolge(p,0,3,6,'rgba(60,26,4,.4)');g.fillStyle=RK.zumrut;g.fill(p);icGolge(p,1,4,10,'rgba(0,0,0,.45)');kontur(p,1.6,'#d8a340');for(let i=0;i<yeni.length;i++){const c=elips(66+i*(ns/2),bh/2,41,41);kadife(c,25+i*(ns/2),bh/2-41,82,82,'#1c3266');kontur(c,2,'#d8a340')}});yeni.forEach((k,i)=>{const X=sol+66+i*(ns/2),Y0=yy+bh/2;if(k==='mihenk'){hazir('mihkucuk',X,Y0,[-34,-26,68,58],()=>{const p=kutu(-27,-18,54,36,4);dusGolge(p,2,4,5);g.fillStyle=capraz(-27,-18,27,18,'#47494f','#1c1d21');g.fill(p);icGolge(p,1.2,1.6,2,'rgba(255,255,255,.4)');kontur(p,1,'#0a0a0c');cizikIz(-11,-11,15,22,22,1,1);cizikIz(11,-11,15,22,14,1,2)})}else ALETC[k](X,Y0-(k==='buyutec'?8:0),1.02);
-   Y(ALET[k].ad,X+56,Y0-13,24,'#ffe9ad','left');sigdir({buyutec:'Damgayı okur',bez:'Matı parlatır',mihenk:'Damgasız takının ayarını, kaplamayı bulur',miknatis:'Demir kaplamayı yakalar'}[k],X+56,Y0+15,18,yeni.length>1?ns/2-126:ns-142,'#cfe6d8','left',500)});yy+=bh}
+   Y(ALET[k].ad,X+56,Y0-13,24,'#ffe9ad','left');sigdir({buyutec:'Damgayı okur',bez:'Matı parlatır',mihenk:'Damgasız takının ayarını, kaplamayı bulur',miknatis:'Demir kaplamayı yakalar',kalem:'Gerçek elması zirkondan ayırır',isik:'Taşın içindeki kabarcığı, çatlağı gösterir'}[k],X+56,Y0+15,18,yeni.length>1?ns/2-126:ns-142,'#cfe6d8','left',500)});yy+=bh}
  // sağ: fiyat ya da toptancı
  const X=x+w-(top?502:402),gw=top?458:358,ph=h-192;
  if(!top){hazir('sabfiyat'+ph,X,y+92,[-8,-6,gw+16,ph+18],()=>{const p=kutu(0,0,gw,ph,9);dusGolge(p,1,5,8);g.fillStyle=pirincD(0,ph);g.fill(p);kontur(p,1.1,'#5e3a10');const q=kutu(6,6,gw-12,ph-12,5);g.fillStyle='#110e0c';g.fill(q);icGolge(q,2,3,6,'rgba(0,0,0,.9)')});
   Y('BUGÜN 1 GRAM',X+26,y+122,18,'#e9dcc0','left');const s=(ph-88)/3;[22,18,14].forEach((a,i)=>{const q=y+142+s*(i+.5);Y(a+' ayar',X+26,q,23,'#f6ecd6','left');led(AYARLAR[a].d,X+206,q,s*.4,'#3fd08a');led(fiyat(a),X+gw-30,q,s*.62,'#ff9d2a','right',3)});Y('Oyun parası, gerçek fiyat değil',X+gw/2,y+92+ph-24,15,'#a3957c','center',500)}
  else{hazir('canta'+ph,X,y+92,[-22,-44,gw+44,ph+66],()=>{g.save();golgeAyar(2,7,11,'rgba(40,16,0,.6)');g.drawImage(SAHNE['alet-canta'],gw/2-245,(ph-404)*.5,490,380);g.restore()});
   const F=has(),E0=Math.round(AYAR.taban*GF(G.gun-1));Y('Toptancının çantası',X+26,y+120,23,'#ffeec6','left');Y('Has '+F+' ₺',X+gw-28,y+120,22,'#ffe08a','right');if(F!==E0){g.fillStyle=F>E0?'#7fe0a8':'#ff9a86';g.fill(P2(F>E0?`M${X+gw-154},${y+126}l7,-12 7,12Z`:`M${X+gw-154},${y+114}l7,12 7,-12Z`))}
-  const bh=ph-46;G.toptan.forEach((u,i)=>{const cw=(gw-36)/3,cx=X+18+cw*i,q=y+140;if(u.alindi)Y('Alındı',cx+cw/2,q+(bh-66)/2,24,'#ffe9ad');else{taki(u,cx+cw/2,q+(bh-66)*.42,Math.min(1.05,(bh-66)/112),false);sigdir(u.ayar+' ayar '+grm(u.gram)+' g',cx+cw/2,q+bh-82,17,cw-20,'#ffeec6','center',700)}
+  const bh=ph-46;G.toptan.forEach((u,i)=>{const cw=(gw-36)/3,cx=X+18+cw*i,q=y+140;if(u.alindi)Y('Alındı',cx+cw/2,q+(bh-66)/2,24,'#ffe9ad');else{taki(u,cx+cw/2,q+(bh-66)*.42,Math.min(1.05,(bh-66)/112),false);sigdir(u.tas?TASLAR[u.tas].ad+', '+grm(u.kr)+' karat':u.ayar+' ayar '+grm(u.gram)+' g',cx+cw/2,q+bh-82,17,cw-20,'#ffeec6','center',700)}
    const bos=G.vit.includes(null);dugme(cx+4,q+bh-60,cw-8,50,u.alindi?'✓':tl(u.fiyat)+' ₺',()=>toptanAl(u),{b:22,t:'altin',kapali:u.alindi||u.fiyat>G.para||!bos})})}
  const by=y+h-80;altinPul(x+66,by+28,17);Y(tl(G.para),x+94,by+29,31,INK,'left');Y('Vitrin '+stok().length+'/'+AYAR.vitrin,x+236,by+29,21,'#8a5a24','left',700);if(G.has)Y('Has '+grm(G.has)+' g',x+366,by+29,21,'#8a5a24','left',700);
  dugme(x+w-334,by-4,290,62,'Dükkânı aç',()=>{Ses.cal('tikla');sakla();dukkanAc()},{b:29});carkDugme();
@@ -85,7 +85,7 @@ function toptanAl(u){if(u.alindi||u.fiyat>G.para||!G.vit.includes(null))return;G
 /* ---- Akşam: iki kefeli terazi. Kefeler günün kârına göre eğilir ---- */
 const AKSAM=[['bilezik',0,22],['yuzuk',0,18],['bilezik',3,18],['kupe',1,22]];
 function aksamCiz(){
- ser('oyun',arkaOyun);ser('tezgah'+(acik('mihenk')?1:0)+(acik('miknatis')?1:0),()=>arkaTezgah());perde(.66);
+ ser(oyunAd(),arkaOyun);ser('tezgah'+(acik('mihenk')?1:0)+(acik('miknatis')?1:0),()=>arkaTezgah());perde(.66);
  const o=G.ozet,n=G.sn,cx=410,cy=130+DY*.3,kar=Math.round(o.kar),ak=az?1:cl(n/1.4),sal=az?0:Math.sin(n*5)*Math.exp(-n*1.6)*.12,a=cl(kar/500,-1,1)*.17*ak+sal,L=230,ay=Math.min(150,H*.24);
  isikHale(cx,cy+90,380,'255,206,120',.34);
  hazir('direk',cx,cy,[-110,-70,220,H-cy+20],()=>{const b=H-cy-64;const t=P2(`M-92,${b}Q-84,${b-34} -22,${b-44}H22Q84,${b-34} 92,${b}Q0,${b+14} -92,${b}Z`);dusGolge(t,3,6,12,'rgba(0,0,0,.6)');g.fillStyle=pirincY(-92,92);g.fill(t);kontur(t,1.2,'#5e3a10');const s=kutu(-7,0,14,b-40,4);g.fillStyle=pirincY(-7,7);g.fill(s);kontur(s,1,'#5e3a10');for(const y of[40,b*.5,b-56]){const e=elips(0,y,13,7);g.fillStyle=pirincY(-13,13);g.fill(e);kontur(e,1,'#5e3a10')}});
@@ -111,11 +111,11 @@ function aksamCiz(){
 function sonCiz(){
  ser('giris',arkaGiris);perde(.66);const v=dukkanDeger(),b=G.basDeger||v,k=v-b,yl=k>b*.28?3:k>b*.12?2:k>0?1:0,w=760,h=Math.min(H-50,500),x=(W-w)/2,y=(H-h)/2;
  kart(x,y,w,h);
- Y('İlk haftan bitti',x+w/2,y+56,39,INK);
+ Y(G.bitti===2?'İkinci haftan bitti':'İlk haftan bitti',x+w/2,y+56,39,INK);
  for(let i=0;i<3;i++){const X=x+w/2+(i-1)*122,o=i<yl,z=az?1:cl(G.sn*1.6-i*.4);g.save();g.translate(X,y+136);g.scale(.8+.2*z,.8+.2*z);if(o)taki({id:i+2,tur:'bilezik',model:0,ayar:22,kir:0},0,0,.95,false);else{g.setLineDash([9,8]);cizgi(elips(0,0,45,36),2.6,'#c9a27c');g.setLineDash([])}g.restore()}
  Y(['Zor bir hafta oldu. Bir daha dene, elin alışır.','Dükkân ayakta kaldı. Eli iyi bir kuyumcu olacaksın.','Çarşı seni konuşuyor. Güzel iş çıkardın.','Çarşının en iyi terazisi sende!'][yl],x+w/2,y+212,23,'#7d5a34','center',500);
  [['Dükkânın değeri',tl(v)+' ₺'],['İlk günden beri',(k>=0?'+':'−')+tl(Math.abs(k))+' ₺'],['İtibar',Math.round(G.itibar)+'']].forEach(([a,c],i)=>{const X=x+w*(i+.5)/3;Y(a,X,y+260,18,'#8a5a24','center',700);Y(c,X,y+294,31,i===1?(k>=0?RK.zumrut2:RK.yakut):INK)});
- Y('Sırada elmas ve yakut var.',x+w/2,y+342,20,RK.yakut,'center',700);
+ Y(G.bitti===2?'Artık taştan da anlıyorsun.':'Sırada elmas ve yakut var.',x+w/2,y+342,20,RK.yakut,'center',700);
  dugme(x+90,y+h-92,320,62,'Dükkâna devam et',()=>{Ses.cal('tikla');G.gun++;sabah()},{b:26});dugme(x+430,y+h-92,240,62,'Baştan başla',()=>{Ses.cal('tikla');yeniOyun()},{t:'ikincil',b:23});carkDugme();
 }
 function molaCiz(){
