@@ -52,7 +52,7 @@ static float harita(V p){
  case 0:{/* burma bilezik */a=atan2f(p.z,p.x);h=l2(p.x,p.z)-45;float q=atan2f(p.y,h)+a*9;/* üç kol */float r=l2(h,p.y);q=kat(q,2*PI/3);d=l2(r*cosf(q)-4.1f,r*sinf(q))-4.5f;
   /* kolların üstünde ince teller */float ince=atan2f(r*sinf(q),r*cosf(q)-4.1f);d-=.16f*cosf(ince*7);return d*.62f;}
  case 1:{/* ajda: elmas kesim geniş bilezik */a=atan2f(p.z,p.x);h=l2(p.x,p.z);float w=2*PI/34;float u=kat(a,w)/w*2,y=p.y;/* -1..1 */
-  float dal=(1-fabsf(u))*1.f;float s1=1-fabsf(kat(y/5.2f+(floorf(a/w+.5f))*.5f,1))*2;float kab=1.9f*mn(dal,1)*s1+.4f;
+  float dal=(1-fabsf(u))*1.f;float s1=1-fabsf(kat(y/5.2f+(floorf(a/w+.5f))*.5f,1))*2;float kab=1.05f*mn(dal,1)*s1+.4f;
   float ic=kutu(h-47,y,1.5f,13.4f,1.1f);float dis=kutu(h-48-kab*.5f,y,1.1f+kab*.9f,11,.5f);d=mn(ic,dis);d=mn(d,l2(h-49.2f,fabsf(y)-12.6f)-1.5f);return d*.55f;}
  case 2:{/* hasır bilezik */a=atan2f(p.z,p.x);h=l2(p.x,p.z);float ha=a*47;float y=p.y;float P=4.35f*2*PI*47/(roundf(2*PI*47/4.35f)*4.35f);
   float row=roundf(y/2.9f);row=cl(row,-3,3);float yy=y-row*2.9f;float fx=kat(ha+((int)fabsf(row)&1)*P/2,P);/* balık sırtı bakla */float e=yy*.0f+fx*.75f+yy*.9f,f=-fx*.6f+yy*.8f;d=l2(l2(mx(fabsf(e)-1.3f,0),h-48.3f),f)-1.45f;
@@ -84,7 +84,7 @@ static float harita(V p){
    d=mn(d,boru(v(x,q.y,q.z),v(0,16.2f,1),v(0,12,1),1.3f));}
   if(M==9){/* beşli altın kolye */for(int i=-2;i<=2;i++){float t=.5f+i*.125f;V c=kolyeE(t);float R=i==0?11.6f:abs(i)==1?9.2f:7.8f;V e=norm(sub(kolyeE(t+.01f),kolyeE(t-.01f)));float b=atan2f(e.y,e.x);V q=rz(sub(p,c),-b);q.y+=R+3.4f;q.z-=1.2f;float u=len(q)-R-5;if(u>d)continue;
     d=mn(d,l2(l2(q.x,q.y-R-1.6f)-2.0f,q.z)-.8f);d=mn(d,disk(q,R,1.2f,.6f));a=atan2f(q.y,q.x);float r=l2(q.x,q.y);int n=(int)(2*PI*R/1.7f);float tr=fabsf(r-R+.6f)-.8f+.18f*cosf(a*n);d=mn(d,mx(tr,fabsf(q.z)-2.0f)*.8f);d=mn(d,boncuk(sub(q,v(0,0,1.3f)),R-2.4f,(int)(R*2.4f),.55f));
-    /* kıvrımlı süs */float s1=l2(fabsf(q.x)-R*.24f,q.y-R*.1f)-R*.25f;d=mn(d,l2(s1,q.z-1.3f)-.62f);d=mn(d,boru(q,v(-R*.42f,-R*.33f,1.2f),v(R*.42f,-R*.33f,1.2f),.6f));d=mn(d,boru(q,v(0,-R*.2f,1.2f),v(0,R*.55f,1.2f),.6f));}}
+    /* kıvrımlı süs */d=mn(d,cicek(sub(q,v(0,0,1.5f)),R*.56f,8,1.0f));d=mn(d,len(sub(q,v(0,0,2.1f)))-R*.13f);}}
   return d*.66f;}
  case 10:{/* burgu halka küpe */for(int s=-1;s<=1;s+=2){V q=sub(p,v(s*26,-2,0));q=ry(q,s*.42f);float r=l2(q.x,q.y);a=atan2f(q.y,q.x);float kal=2.2f+3.3f*ss(1.f,-1.f,sinf(a));float hx=r-19,rr=l2(hx,q.z);float b=atan2f(q.z,hx)+a*6;b=kat(b,PI/2);float g=l2(rr*cosf(b)-kal*.52f,rr*sinf(b))-kal*.62f;if(sinf(a)>.93f)g=mx(g,-(q.x*0+1));d=mn(d,g);
    /* üst kapsül ve iğne */d=mn(d,len(sub(q,v(0,20.5f,0)))-3.1f);d=mn(d,boru(q,v(0,21,0),v(0,27,0),.9f));d=mn(d,l2(l2(q.x-2.2f,q.y-28.2f)-3.0f,q.z)-.8f);}return d*.55f;}
@@ -131,7 +131,7 @@ int main(int c,char**ar){
   float X=((x+.5f)/N-GW/2.f)/O,Y=-((y+.5f)/N-GH/2.f)/O+yk;V o=add(add(mul(U,X),mul(Wy,Y)),mul(D,-90));float e,t=yuru(o,D,180,&e);int i=y*SW+x;Z[i]=1e6;if(t<0)continue;Z[i]=t;
   V p=add(o,mul(D,t)),n=normal(p);
   /* oyuk: yakın çevre ne kadar kapalı */float ao=0,k=1;for(int j=1;j<=5;j++){float h=j*.75f;ao+=k*mx(h*.6f-harita(add(p,mul(n,h))),0)/(h*.6f);k*=.72f;}ao=1-cl(ao/2.9f,0,1);
-  V d=D;float isik=0,kuv=1;V q=p,m=n;for(int s=0;s<3;s++){V r=sub(d,mul(m,2*dot(d,m)));float pr=s==0?.085f:.12f;r=norm(add(r,v((rast(&sd)-.5f)*pr,(rast(&sd)-.5f)*pr,(rast(&sd)-.5f)*pr)));V b=add(q,mul(m,.09f));float ee,tt=yuru(b,r,70,&ee);if(tt<0){isik=ortam(kam(r))*kuv;break;}q=add(b,mul(r,tt));m=normal(q);d=r;kuv*=.80f;isik=.12f*kuv;}
+  V d=D;float isik=0,kuv=1;V q=p,m=n;for(int s=0;s<3;s++){V r=sub(d,mul(m,2*dot(d,m)));float pr=s==0?.055f:.10f;r=norm(add(r,v((rast(&sd)-.5f)*pr,(rast(&sd)-.5f)*pr,(rast(&sd)-.5f)*pr)));V b=add(q,mul(m,.09f));float ee,tt=yuru(b,r,70,&ee);if(tt<0){isik=ortam(kam(r))*kuv;break;}q=add(b,mul(r,tt));m=normal(q);d=r;kuv*=.80f;isik=.12f*kuv;}
   V nk=kam(n);float yay=mx(dot(nk,norm(v(-.45f,.7f,.55f))),0);isik=isik*.80f+.20f*(yay*.8f+.15f);isik*=.45f+.55f*ao;L[i]=isik;A[i]=ao;}
  unsigned char*out=malloc(GW*GH*4);float cz=N*O*.17f;int R=(int)ceilf(cz)+1;
  #pragma omp parallel for schedule(dynamic,8)

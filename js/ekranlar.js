@@ -50,13 +50,12 @@ function luksVitrin(x,y,w,h){
 }
 const etiketLevha=(x,y,s)=>{g.font=yaziTipi(14,700);const w=g.measureText(s).width+30,p=levhaYol(x-w/2,y-11,w,21,5);dusGolge(p,0,2,4);g.fillStyle=pirincD(y-11,y+10);g.fill(p);kontur(p,1,'#5e3a10');Y(s,x,y-.5,14,'#4a2608','center',700)};
 function giris(){
- ser('giris',arkaGiris);const t=100+DY*.3;
- hazir('ad',640,t+4,[-360,-50,720,96],()=>{g.font='400 55px "BG Baslik","BG Metin",serif';g.textAlign='center';g.textBaseline='alphabetic';g.save();golgeAyar(0,4,5,'rgba(0,0,0,.65)');g.fillStyle='#5e3a10';g.fillText(OYUN_ADI,0,18);g.restore();g.lineWidth=3;g.strokeStyle='#5e3a10';g.lineJoin='round';g.strokeText(OYUN_ADI,0,18);g.fillStyle=dikey(-28,20,'#fff8d8','#f8d877','#d8982c','#fbe08a');g.fillText(OYUN_ADI,0,18);Y('Kapalıçarşı Atölyesi',0,38,17,'#f0d79a','center',700)});
- const[cy,ch]=camY();for(let i=0;i<7&&!az;i++){const n=(G.sn*.36+i*.39)%2;if(n<1){const c=CAM[i%2];yildiz(c[0]+((i*97)%100)/100*c[1],cy+20+((i*53)%100)/100*(ch-60),Math.sin(n*Math.PI)*15)}}
- const k=kayitVar(),by=H-94;kart(268,by-18,744,104,14);
+ // carsidaki dukkanin onu: hazir sahne resmi (gorsel/cephe.webp), 1500x690 birim
+ const b=Math.max(1,(H+2*ey)/690),w=1500*b,h=690*b;g.drawImage(SAHNE.cephe,640-w/2,H/2-h/2,w,h);g.fillStyle=dikey(H-190,H+ey,'rgba(18,8,3,0)','rgba(18,8,3,.72)');g.fillRect(-ex,H-190,W+2*ex,190+ey);
+ const k=kayitVar(),by=H-94;
  if(k){dugme(294,by+2,206,64,'Devam et',()=>{Ses.cal('tikla');devamEt()},{b:27});dugme(512,by+2,154,64,'Yeni oyun',()=>{Ses.cal('tikla');yeniOyun()},{t:'ikincil',b:21})}
  else dugme(294,by+2,372,64,'Dükkânı aç',()=>{Ses.cal('tikla');yeniOyun()},{b:31});
- Y('Deneme: güne atla',834,by+6,16,'#8a5a24','center',700);for(let q=1;q<6;q++)dugme(692+(q-1)*58,by+18,50,48,q+'',()=>{Ses.cal('tikla');yeniOyun(q)},{t:'altin',b:23});
+ Y('Deneme: güne atla',834,by+4,15,'#e9d9b8','center',700);for(let q=1;q<6;q++)dugme(692+(q-1)*58,by+18,50,48,q+'',()=>{Ses.cal('tikla');yeniOyun(q)},{t:'altin',b:23});
  for(const[x,s,k,ic]of[[166,'Başarımlar','basarim',(X,Y0)=>ayarMuhru(X,Y0-13,3,.8)],[1026,'Ayarlar','ayar',(X,Y0)=>cark(X,Y0-13,20,'#4a2608')]])dugme(x,by-10,88,88,'',penAc(k),{t:'altin',ic:(X,Y0)=>{ic(X,Y0);sigdir(s,X,Y0+23,14.5,70,'#4a2608')}});
 }
 /* ---- Sabah: günün notu, altın fiyatı ve toptancının çantası ---- */

@@ -82,8 +82,7 @@ function sedefSerit(x,y,w,h,yon=0){
 /* ---- kart ---- */
 function kagit(x,y,w,h,r,c=RK.fildis){const p=kutu(x,y,w,h,r);if(g===g0){R(x+1,y+4,w,h,r,'rgba(18,8,2,.28)');g.fillStyle=c;g.fill(p)}else{dusGolge(p,1,4,7);g.fillStyle=c;g.fill(p)}kontur(p,1.5,'#9a6c2c')}
 // büyük kart: içe oyuk köşeli, çift yaldız çizgili
-function kart(x,y,w,h,r=18){hazir(`kart${w|0}_${h|0}_${r}`,x,y,[-14,-10,w+28,h+34],()=>{const p=levhaYol(0,0,w,h,r);dusGolge(p,0,8,16,'rgba(10,4,0,.6)');g.fillStyle=dikey(0,h,'#fffaf0','#f8eed8','#f1e3c4');g.fill(p);g.save();g.clip(p);g.fillStyle=tuy();g.globalAlpha=.4;g.fillRect(0,0,w,h);g.restore();icGolge(p,0,0,22,'rgba(170,110,40,.38)');kontur(p,2.4,'#8a5a1c');kontur(levhaYol(9,9,w-18,h-18,r),1.6,'#cf9a3c');kontur(levhaYol(13.5,13.5,w-27,h-27,r),.7,'#cf9a3c');
- if(h>200)for(const[a,b]of[[0,0],[w,0],[0,h],[w,h]]){const sx=a?-1:1,sy=b?-1:1;g.save();g.translate(a+sx*(r+9),b+sy*(r+9));g.scale(sx,sy);rumi(0,0,.8,'#cf9a3c');g.restore()}})}
+function kart(x,y,w,h){hazir(`kart${w|0}_${h|0}`,x,y,[-26,-18,w+52,h+60],()=>{const p=kutu(0,0,w,h,10);dusGolge(p,0,12,24,'rgba(10,4,0,.6)');g.fillStyle='#f3ead8';g.fill(p);g.save();g.clip(p);g.fillStyle=tuy();g.globalAlpha=.5;g.fillRect(0,0,w,h);g.restore();icGolge(p,0,0,26,'rgba(150,104,52,.16)');icGolge(p,0,1.2,1,'rgba(255,255,255,.9)')})}
 // köşe süsü: kıvrık dal ve lale
 function rumi(x,y,o,c){g.save();g.translate(x,y);g.scale(o,o);g.strokeStyle=c;g.fillStyle=c;g.lineWidth=1.5;g.lineCap='round';g.stroke(P2('M2,2C14,2 22,4 30,0M2,2C2,14 4,22 0,30M4,4C12,12 12,18 20,17C24,16 23,10 19,11M4,4C12,12 18,12 17,20C16,24 10,23 11,19'));g.fill(P2('M30,0C34,-3 38,-2 42,2C37,3 34,4 30,0ZM0,30C-3,34 -2,38 2,42C3,37 4,34 0,30Z'));E(5,5,2.4,2.4,c);g.restore()}
 /* Kapalıçarşı feneri: renkli cam mozaik küre */

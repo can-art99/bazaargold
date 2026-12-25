@@ -57,22 +57,14 @@ function carsi(x,y,w,h,o={}){
 const KAPI={x:278,w:584};
 const levhaBoy=()=>Math.round((TZ-104)*.76);
 function arkaOyun(){
- // çini duvar
- g.fillStyle=cini();g.fillRect(-ex,-ey,W+2*ex,TZ+ey);g.fillStyle=dikey(60,TZ,'rgba(20,12,8,.55)','rgba(20,12,8,.12)','rgba(20,12,8,.45)');g.fillRect(-ex,-ey,W+2*ex,TZ+ey);
- // çarşıya açılan kemerli kapı
- const{x,w}=KAPI;carsi(x,72,w,TZ-68);
- for(const s of[0,1]){const X=s?x+w-4:x-22,p=kutu(X,70,26,TZ-60,0);ahsap(p,X,70,26,TZ-60,{yon:1,s:[s?-3:3,2,9]});sedefSerit(X+7,112,12,TZ-150,1);pirincCubuk(X-3,72,32,7,2);pirincCubuk(X-2,98,30,5,2);pirincCubuk(X-2,TZ-30,30,5,2)}
- // kapının üstünde kemer köşelikleri
- {const p=P2(`M${x+4},74H${x+w-4}V150C${x+w-20},104 ${x+w-70},88 ${x+w*.5+150},86Q${x+w*.5+60},85 ${x+w*.5},98Q${x+w*.5-60},85 ${x+w*.5-150},86C${x+70},88 ${x+20},104 ${x+4},150Z`);ahsap(p,x,70,w,90,{s:[0,5,9]});g.save();g.clip(p);for(const s of[-1,1]){g.save();g.translate(x+w/2+s*w/2,78);g.scale(-s,1);rumi(10,4,1.05,'#d8a340');g.restore()}g.restore();kontur(P2(`M${x+4},150C${x+20},104 ${x+70},88 ${x+w*.5-150},86Q${x+w*.5-60},85 ${x+w*.5},98Q${x+w*.5+60},85 ${x+w*.5+150},86C${x+w-70},88 ${x+w-20},104 ${x+w-4},150`),2.2,'#d8a340')}
- // kur tabelası
- const L=levhaBoy();cizgi('M62,74L62,96M206,74L206,96',2.4,'#8a591b');{const p=kutu(16,92,236,L,9);dusGolge(p,2,6,10);g.fillStyle=pirincD(92,92+L);g.fill(p);kontur(p,1.2,'#5e3a10');const q=kutu(22,98,224,L-12,5);g.fillStyle=dikey(98,86+L,'#16120f','#0b0908');g.fill(q);icGolge(q,2,3,6,'rgba(0,0,0,.9)');g.save();g.clip(q);g.globalAlpha=.07;g.fillStyle='#fff';g.fill(P2(`M22,98H150L70,${92+L}H22Z`));g.globalAlpha=1;g.strokeStyle='rgba(255,255,255,.035)';g.lineWidth=1;for(let i=0;i<60;i++)g.strokeRect(22+i*4,98,0,L);g.restore();for(const[a,b]of[[27,103],[241,103],[27,81+L],[241,81+L]])percin(a,b,2)}
- // altında ustanın takım rafı
+ // duvar, carsi ve dolap: hazir sahne resmi (gorsel/duvar.webp), 1500x298 birim, alti tezgaha oturur
+ const k=(TZ-60)/298;g.fillStyle='#2a1a10';g.fillRect(-ex,-ey,W+2*ex,TZ+ey);g.drawImage(SAHNE.duvar,-110,60,1500,298*k);
+ const L=levhaBoy();cizgi('M62,70L62,94M206,70L206,94',1.6,'#1c1511');{const p=kutu(18,92,232,L,4);dusGolge(p,4,8,12,'rgba(20,8,2,.55)');g.fillStyle=dikey(92,92+L,'#2b2522','#191513');g.fill(p);const q=kutu(23,97,222,L-10,2);g.fillStyle='#0d0c0b';g.fill(q);icGolge(q,1,2,5,'rgba(0,0,0,.9)');icGolge(p,.6,1,1,'rgba(255,235,205,.28)')}
  takimRafi(16,98+L,236,TZ-L-112);
- vitrinCiz();
 }
 /* Usta takımları: çekiç, pense, eğe, yüzük ölçüsü, cımbız */
 function takimRafi(x,y,w,h){
- const p=kutu(x,y,w,h,4);ahsap(p,x,y,w,h,{s:[2,4,7],c:'#5a3420',c2:'#74482a'});pirincCubuk(x+5,y+6,w-10,4,2);g.save();g.beginPath();g.rect(x,y,w,h);g.clip();const k=h/52;
+ {const p=kutu(x+4,y+5,w-8,6,2);dusGolge(p,2,4,5);ahsap(p,x,y+5,w,6,{d:1.5})}g.save();g.beginPath();g.rect(x,y,w,h);g.clip();const k=h/52;
  const as=(X,f)=>{g.save();g.translate(x+X,y+8);g.scale(k,k);dusGolge(P2('M-2,0h4v30h-4Z'),3,3,4,'rgba(0,0,0,.35)');f();g.restore()};
  as(24,()=>{boya(kutu(-2.6,2,5.2,38,2),'#c08a4c',{d:3});boya(P2('M-13,0L8,0Q14,0 15,5L13,10L-13,10Z'),'#9aa2a8',{d:4})});
  as(58,()=>{for(const s of[-1,1])boya(P2(`M${s*1},12C${s*10},16 ${s*11},30 ${s*8},40L${s*4},40C${s*6},30 ${s*4},20 ${-s*1},16Z`),RK.yakut,{d:3});boya(P2('M-5,-2L0,-4L5,-2L4,14L-4,14Z'),'#aab1b6',{d:3});cizgi('M0,-3L0,12',1,'#4b4f55');percin(0,14,2.4)});
@@ -100,17 +92,7 @@ function vitrinCiz(){
 const yastik=(x,y)=>{const p=P2(`M${x-37},${y+12}Q${x-41},${y-7} ${x-29},${y-9}Q${x},${y-13} ${x+29},${y-9}Q${x+41},${y-7} ${x+37},${y+12}Q${x},${y+17} ${x-37},${y+12}Z`);dusGolge(p,1,3,6,'rgba(0,0,0,.6)');g.fillStyle=dikey(y-12,y+16,'#e9dcc2','#cdb994','#a8916a');g.fill(p);icGolge(p,-2,-3,5,'rgba(70,40,10,.45)');icGolge(p,1,1.6,1.6,'rgba(255,255,245,.8)');kontur(p,1,'#6b4f2c')};
 /* ---- tezgâh: mermer kenar, ceviz çerçeve, yaldız bordürlü zümrüt deri ---- */
 function arkaTezgah(){
- const y=TZ+10,h=H+ey-y+4,x0=-ex-6,w=W+2*ex+12;g.fillStyle=dikey(TZ-20,TZ,'rgba(20,8,0,0)','rgba(20,8,0,.4)');g.fillRect(-ex,TZ-26,W+2*ex,18);
- ahsap(kutu(x0,y,w,h,0),x0,y,w,h,{k:0});
- const d=kutu(-ex+8,y+7,W+2*ex-16,h-12-ey,10);g.save();g.clip(d);g.fillStyle=RK.zumrut;g.fillRect(-ex,y,W+2*ex,h);{const q=g.createRadialGradient(630,y+40,30,630,y+80,760);q.addColorStop(0,'rgba(96,190,160,.42)');q.addColorStop(.5,'rgba(40,120,100,.14)');q.addColorStop(1,'rgba(0,18,14,.62)');g.fillStyle=q;g.fillRect(-ex,y,W+2*ex,h)}
- // deri taneleri
- for(let i=0;i<2600;i++){g.fillStyle=sr()<.5?'rgba(0,20,14,.13)':'rgba(190,240,220,.05)';const a=1+sr()*2.6;g.fillRect(-ex+sr()*(W+2*ex),y+sr()*h,a,a*.7)}
- g.restore();icGolge(d,2,4,9,'rgba(0,0,0,.6)');kontur(d,1.6,'#0a241d');
- // yaldız bordür
- const bx=-ex+18,by=y+16,bw=W+2*ex-36,bh=h-30-ey;kontur(kutu(bx,by,bw,bh,5),1.5,'#c79436');kontur(kutu(bx+8,by+8,bw-16,bh-16,4),.8,'#c79436');for(let X=bx+16;X<bx+bw-10;X+=12){E(X,by+4,1.3,1.3,'#c79436');E(X,by+bh-4,1.3,1.3,'#c79436')}
- // mermer kenar ve pirinç şerit
- const m=kutu(x0,TZ-10,w,17,2);dusGolge(m,0,4,8);mermer(m,x0,TZ-10,w,17);pirincCubuk(x0,TZ+7,w,4.5,0);
- tepsiCiz();aletRulo();if(acik('mihenk'))tasAltligi();potaOcak();kaseCiz();
+ const k=(H+ey-TZ+12)/300;g.drawImage(SAHNE.tezgah,-110,TZ-12,1500,310*Math.max(1,k));tasAltligi();
 }
 /* Sedef kakma çerçeveli kadife tepsi */
 function tepsiCiz(){
@@ -126,11 +108,7 @@ function aletRulo(){
 }
 /* ---- mihenk taşı: üstte üç örnek, altta deneme yeri ---- */
 function tasAltligi(){
- const q=YR.tas,k=kutu(q.x-7,q.y-7,q.w+14,q.h+14,7);dusGolge(k,3,7,11,'rgba(0,0,0,.55)');ahsap(k,q.x-7,q.y-7,q.w+14,q.h+14,{c:'#7a4a28',c2:'#9a6438'});
- for(const[a,b]of[[-7,-7],[q.w-7,-7],[-7,q.h-7],[q.w-7,q.h-7]]){pirincCubuk(q.x+a,q.y+b,14,14,2);percin(q.x+a+7,q.y+b+7,1.8)}
- const p=kutu(q.x+4,q.y+4,q.w-8,q.h-8,5);g.fillStyle=capraz(q.x,q.y,q.x+q.w,q.y+q.h,'#3b3d42','#1c1d21','#2c2e33');g.fill(p);g.save();g.clip(p);for(let i=0;i<520;i++){g.fillStyle=sr()<.5?'rgba(255,255,255,.05)':'rgba(0,0,0,.2)';g.fillRect(q.x+sr()*q.w,q.y+sr()*q.h,1+sr()*3,1)}g.restore();icGolge(p,-2,-3,6,'rgba(0,0,0,.7)');icGolge(p,1.4,1.8,2,'rgba(255,255,255,.34)');kontur(p,1.2,'#0a0a0c');
- [14,18,22].forEach((a,i)=>{const x=q.x+q.w*(.21+i*.29);Y(a+'',x,q.y+22,18,'#f0dcae');cizikIz(x,q.y+35,24,q.h*.26,a,1,i)});
- cizgi(`M${q.x+14},${q.y+q.h*.52}H${q.x+q.w-14}`,1.2,'#b98a3a');
+ const q=YR.tas;if(!acik('mihenk'))return;[14,18,22].forEach((a,i)=>{const x=q.x+q.w*(.21+i*.29);Y(a+'',x,q.y+22,17,'#d9cfbb','center',700);cizikIz(x,q.y+35,24,q.h*.26,a,1,i)});
 }
 /* Taştaki altın izi. asit 0: ham iz, 1: asitten sonra. Ayar düştükçe iz solar, kaplama yeşil köpürüp silinir. */
 function cizikIz(x,y,w,h,tip,asit,toh=0){

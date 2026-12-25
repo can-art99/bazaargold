@@ -1,14 +1,16 @@
 /* ============ TAKILAR ============ Birim: tepside 1 ölçekte yaklaşık 110x90.
    Biçimler gorsel/taki-N.webp içindedir (araclar/taki.c ile üretilir), rengi ve kiri burada verilir. */
 const ALTIN={ // parlaklığa göre renk basamakları
- 14:['#2b1a0c','#6d4a22','#a98345','#d3b06c','#ebd295','#fbf0cb','#fffdf4'],
- 18:['#2c1507','#70400f','#b0741f','#dfa53c','#f3c968','#ffeab0','#fffdf2'],
- 22:['#321303','#7a3f08','#bd740f','#eaa41d','#fbc93f','#ffe98c','#fffce6']};
+ 14:['#24170c','#61442a','#a07a4c','#cfa873','#e8cb9b','#f7e9cb','#fffdf6'],
+ 18:['#251605','#644514','#a3792c','#d0a44c','#e9c678','#f9e7b6','#fffdf2'],
+ 22:['#2a1702','#6e4408','#b57c14','#e2a828','#f6cb46','#ffe88f','#fffbe2']};
 const KIRLI=['#1d140c','#3f2f1c','#665030','#846a42','#9a7f54','#b89d70','#d2bc92'],BASAMAK=[0,.17,.35,.53,.69,.85,1];
 const renkYolu=r=>{const o=new Uint8ClampedArray(768);for(let i=0;i<256;i++){const v=i/255;let k=0;while(k<5&&v>BASAMAK[k+1])k++;const t=(v-BASAMAK[k])/(BASAMAK[k+1]-BASAMAK[k]),a=rgb(r[k]),b=rgb(r[k+1]);for(let j=0;j<3;j++)o[i*3+j]=lerp(a[j],b[j],t)}return o};
 const YOL={14:renkYolu(ALTIN[14]),18:renkYolu(ALTIN[18]),22:renkYolu(ALTIN[22]),kir:renkYolu(KIRLI)};
 const HAM=[]; // çözülmüş resimler: {l:parlaklık, a:örtü, o:oyuk}
 const RW=660,RH=560;
+const SAHNE={};
+const sahneYukle=ad=>new Promise((r,h)=>{const q=new Image();q.onload=()=>{SAHNE[ad]=q;r()};q.onerror=h;q.src='gorsel/'+ad+'.webp'});
 async function resimYukle(i){
  const b=await(await fetch(`gorsel/taki-${i}.webp`)).blob();let im;
  try{im=await createImageBitmap(b)}catch(_){im=await new Promise((r,h)=>{const q=new Image();q.onload=()=>r(q);q.onerror=h;q.src=URL.createObjectURL(b)})}
