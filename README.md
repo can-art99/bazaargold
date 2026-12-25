@@ -22,7 +22,7 @@ Derleme adımı yok: `index.html` doğrudan açılır (yerelde bir web sunucusuy
 | `js/basarim.js` | Başarımlar (14, 18, 22 ayar mühür), ayarlar penceresi |
 | `js/giris.js` | Dokunma, boyutlandırma, döngü |
 | `gorsel/` | 15 takının ışıklı resmi, `araclar/taki.py` üretir |
-| `ses/` | Sesler ve müzik, `araclar/ses.py` üretir, kaynaklar `ses/KAYNAKLAR.md` |
+| `ses/` | Sesler ve müzik, müzik `araclar/ses.py`, efektler gerçek kayıtlardan `araclar/ses_kayit.py` ile hazırlanır, kaynaklar `ses/KAYNAKLAR.md` |
 | `font/` | Yeseva One ve Alegreya Sans (OFL). Alegreya Sans'ın rakamları düz hâle getirildi |
 
 ## Ekran

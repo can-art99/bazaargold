@@ -1,6 +1,6 @@
-/* ============ SES ============ Dosyalar ses/ klasöründe (araclar/ses.py üretir, kaynaklar ses/KAYNAKLAR.md içinde).
+/* ============ SES ============ Dosyalar ses/ klasöründe (efektler gerçek kayıtlardan araclar/ses_kayit.py ile, müzik araclar/ses.py ile hazırlanır, kaynaklar ses/KAYNAKLAR.md içinde).
    Bir adın birkaç kaydı varsa her seferinde başkası çalar. */
-const SES_SAYI={tikla:1,surgu:2,al:3,koy:2,terazi:2,bip:1,surt:3,ov:4,parla:1,damla:1,kopur:1,cam:1,yapis:1,tane:6,bosalt:1,erit:1,alis:1,satis:1,kapi:1,olmadi:1,soz:4,gun:1,acilis:1};
+const SES_SAYI={tikla:3,surgu:4,al:3,koy:3,terazi:2,bip:1,surt:3,ov:4,parla:1,damla:1,kopur:1,cam:1,yapis:1,tane:6,bosalt:1,erit:1,alis:1,satis:1,kapi:1,olmadi:1,soz:4,gun:1,acilis:1};
 const SES_DUZEY={efekt:.95,'muzik-atolye':.34,'muzik-carsi':.27,ortam:.42}; // genel düzeyler
 const Ses={ac:null,acik:true,muzikAcik:true,buf:{},son:{},sira:{},dongu:{},
  oku(){try{const k=JSON.parse(localStorage.getItem('bazaar-gold-ses')||'{}');this.acik=k.ses!==false;this.muzikAcik=k.muzik!==false;Titre.acik=k.titre!==false}catch(_){}},
