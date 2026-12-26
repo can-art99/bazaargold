@@ -1,13 +1,8 @@
 Yenilikler
-• Taşlı takılar: elmas, yakut, zümrüt ve safir. Yüzük, kolye, küpe, broş ve bileklik.
-• Elmas kalemi (6. gün) ve taş ışığı (7. gün). Sahte ve çatlak taşı sen ayırırsın.
-• Beş yeni müşteri: Cemre, Perihan, Rıza, Thomas ve Kadir. Her birinin huyu farklı.
-• 6-10. günler ve ikinci haftanın özeti.
-• Mıknatıs ipucu artık takıyı kapatmıyor.
+• Yeni logo: altın dükkân ve önünde ustası.
+• Usta artık giriş ekranında dükkânın kapısında karşılıyor.
 
 Lütfen dene
-• Giriş ekranındaki 6 ve 7 düğmeleriyle taşlı günlere geç.
-• Kalemi ve ışığı taşın üstüne getirmek kolay mı?
-• Kabarcık ve çatlak rahat seçiliyor mu?
-• Fişteki Taş satırı anlaşılıyor mu, düğmeler parmağa uygun mu?
-• Görüntü akıcı mı, takılma ya da ısınma var mı?
+• Logo ana ekranda net duruyor mu?
+• Giriş ekranı akıcı mı?
+• 6 ve 7 düğmeleriyle taşlı günler: elmas kalemi ve taş ışığı rahat kullanılıyor mu?

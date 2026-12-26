@@ -53,6 +53,8 @@ function giris(){
  // carsidaki dukkanin onu: hazir sahne resmi (gorsel/cephe.webp), 1500x690 birim
  const b=Math.max(1,(H+2*ey)/690),w=1500*b,h=690*b;g.drawImage(SAHNE.cephe,640-w/2,H/2-h/2,w,h);g.fillStyle=dikey(H-190,H+ey,'rgba(18,8,3,0)','rgba(18,8,3,.72)');g.fillRect(-ex,H-190,W+2*ex,190+ey);
  const k=kayitVar(),by=H-94;
+ // usta kapının önünde karşılar
+ g.save();g.beginPath();g.rect(-ex,-ey,W+2*ex,by+44+ey);g.clip();kisi({tip:'usta',f:1,gir:1,cik:0,ruh:G.sn%10<3?1:0,kal:9,sab:9},640-123*b,by-38,1.2);g.restore();
  if(k){dugme(294,by+2,206,64,'Devam et',()=>{Ses.cal('tikla');devamEt()},{b:27});dugme(512,by+2,154,64,'Yeni oyun',()=>{Ses.cal('tikla');yeniOyun()},{t:'ikincil',b:21})}
  else dugme(294,by+2,372,64,'Dükkânı aç',()=>{Ses.cal('tikla');yeniOyun()},{b:31});
  Y('Deneme: güne atla',834,by+4,15,'#e9d9b8','center',700);[1,3,5,6,7,10].forEach((q,i)=>dugme(692+i*48,by+18,43,48,q+'',()=>{Ses.cal('tikla');yeniOyun(q)},{t:'altin',b:q>9?20:23}));
